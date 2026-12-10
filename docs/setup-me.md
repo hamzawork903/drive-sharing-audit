@@ -41,6 +41,13 @@ export EXPOSURE_OAUTH_CLIENT_SECRET='...'
 node dist/cli/main.js me
 ```
 
+Or `doctor` first, which signs in and checks what is reachable without
+scanning anything:
+
+```sh
+node dist/cli/main.js doctor
+```
+
 A browser opens for sign-in. If it does not, the URL is printed — add
 `--no-browser` to skip the attempt entirely.
 

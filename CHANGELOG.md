@@ -36,6 +36,11 @@ All notable changes to this project are recorded here. The format follows
 - `PRIOR-ART.md`, setup guides for both modes, `CONTRIBUTING.md`, `SECURITY.md`
   and issue templates, including one asking for real-tenant verification.
 
+- `doctor`: makes one of each call the scanner makes and reports what is
+  reachable, pairing Google's terse failures with the setup step that causes
+  them. Setup is the hardest part of running this, and `unauthorized_client`
+  alone can mean four different mistakes.
+
 ### Fixed
 
 - `report` with no `--scan` looked only for *unfinished* scans, so it could

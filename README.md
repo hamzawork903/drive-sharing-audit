@@ -56,7 +56,17 @@ export EXPOSURE_ADMIN_SUBJECT=admin@yourdomain.com
 node dist/cli/main.js domain
 ```
 
-Both write `scan-<id>.html` and `scan-<id>.csv` into `./reports`. Add `--redact`
+Before a first scan, check the credentials without scanning anything:
+
+```sh
+node dist/cli/main.js doctor
+```
+
+It makes one of each call the scanner makes and says which worked, pairing
+Google's terse failures (`unauthorized_client` can mean four different things)
+with the setup step that usually causes them.
+
+Both scan commands write `scan-<id>.html` and `scan-<id>.csv` into `./reports`. Add `--redact`
 to replace file names with hashes and drop links, for a report you can share.
 `--resume` continues an interrupted scan from the page it stopped on.
 

@@ -21,6 +21,7 @@ import { renderHtml } from "../report/html.js";
 import { buildReport } from "../report/model.js";
 import { ScanStore } from "../store/db.js";
 import { HELP, parse, UsageError, validate } from "./args.js";
+import { renderChecks, runDoctor } from "./doctor.js";
 import type { Options } from "./args.js";
 
 const VERSION = "0.0.0";
@@ -79,6 +80,49 @@ function httpFor(tokens: TokenSource, options: Options): GoogleHttp {
     bucket: new QuotaBucket({ unitsPerMinute: options.unitsPerMinute }),
     userAgent: `exposure-report/${VERSION}`,
   });
+}
+
+/** Build the API client and work out whose files the scan starts from. */
+async function connect(
+  options: Options,
+): Promise<{ api: RestDriveApi; subject: string; mode: "me" | "domain" }> {
+  if (options.clientId && options.clientSecret && options.command !== "domain") {
+    const tokens = new UserTokens({
+      clientId: options.clientId,
+      clientSecret: options.clientSecret,
+      tokenPath: options.tokenPath,
+      noBrowser: options.noBrowser,
+      log: say,
+    });
+    const subject = await tokens.whoami();
+    return {
+      api: new RestDriveApi({ http: httpFor(tokens, options), domainAdmin: false }),
+      subject,
+      mode: "me",
+    };
+  }
+
+  const key = await readServiceAccountKey(options.serviceAccountKey!);
+  const adminSubject = options.adminSubject!;
+  const tokens = new ServiceAccountTokens({ key, defaultSubject: adminSubject });
+  return {
+    api: new RestDriveApi({
+      http: httpFor(tokens, options),
+      adminSubject,
+      domainAdmin: true,
+    }),
+    subject: adminSubject,
+    mode: "domain",
+  };
+}
+
+async function runDoctorCommand(options: Options): Promise<number> {
+  const { api, subject, mode } = await connect(options);
+  say(`Checking ${mode} mode as ${subject}.`);
+  say("");
+  const results = await runDoctor(api, { mode, subject });
+  process.stdout.write(`${renderChecks(results)}\n`);
+  return results.some((r) => r.state === "failed") ? 1 : 0;
 }
 
 async function runScan(options: Options): Promise<void> {
@@ -171,6 +215,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   }
 
   try {
+    if (options.command === "doctor") return await runDoctorCommand(options);
     if (options.command === "report") await runReport(options);
     else await runScan(options);
     return 0;

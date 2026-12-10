@@ -55,11 +55,25 @@ https://www.googleapis.com/auth/drive.metadata.readonly,https://www.googleapis.c
 
 Authorise. Changes can take a few minutes to take effect.
 
-## 3. Run it
+## 3. Check it before scanning
 
 ```sh
 export EXPOSURE_SERVICE_ACCOUNT_KEY=/secure/path/service-account.json
 export EXPOSURE_ADMIN_SUBJECT=you@yourdomain.com
+node dist/cli/main.js doctor
+```
+
+This makes one of each call the scanner makes — the domain list, the directory,
+shared drives, a drive's members, and one file listing — and prints what
+worked. Each failure comes with the setup step that usually causes it, which
+matters because Google's own message is often a bare `unauthorized_client`.
+
+Fix anything it reports before running a full scan: a scan that starts with a
+broken credential wastes a long run and produces a report full of gaps.
+
+## 4. Run it
+
+```sh
 node dist/cli/main.js domain
 ```
 

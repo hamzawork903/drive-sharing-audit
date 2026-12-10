@@ -7,7 +7,7 @@ import { parseArgs } from "node:util";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-export type Command = "me" | "domain" | "report" | "help" | "version";
+export type Command = "me" | "domain" | "report" | "doctor" | "help" | "version";
 
 export interface Options {
   readonly command: Command;
@@ -35,6 +35,7 @@ USAGE
   exposure-report me        [options]   scan your own Drive, with an ordinary Google sign-in
   exposure-report domain    [options]   scan every account and shared drive (Workspace admin)
   exposure-report report    [options]   re-render a report from a previous scan
+  exposure-report doctor    [options]   check the credentials and say what is reachable
 
 OPTIONS
   --db <path>            where the scan is stored            (default ./exposure.sqlite)
@@ -102,7 +103,9 @@ export function parse(argv: readonly string[], env: NodeJS.ProcessEnv = {}): Opt
   let command: Command;
   if (values.help === true || first === "help" || first === undefined) command = "help";
   else if (values.version === true || first === "version") command = "version";
-  else if (first === "me" || first === "domain" || first === "report") command = first;
+  else if (first === "me" || first === "domain" || first === "report" || first === "doctor") {
+    command = first;
+  }
   else throw new UsageError(`unknown command "${first}"`);
 
   const scanValue = values.scan;
@@ -129,6 +132,16 @@ export function parse(argv: readonly string[], env: NodeJS.ProcessEnv = {}): Opt
 
 /** Check the options a command actually needs, before any network call. */
 export function validate(options: Options): void {
+  if (options.command === "doctor") {
+    const hasServiceAccount = Boolean(options.serviceAccountKey && options.adminSubject);
+    const hasOAuth = Boolean(options.clientId && options.clientSecret);
+    if (!hasServiceAccount && !hasOAuth) {
+      throw new UsageError(
+        "doctor needs either --key with --admin (domain mode) or --client-id with --client-secret (me mode)",
+      );
+    }
+    return;
+  }
   if (options.command === "domain") {
     if (!options.serviceAccountKey) {
       throw new UsageError("domain mode needs --key (or EXPOSURE_SERVICE_ACCOUNT_KEY)");
