@@ -8,30 +8,61 @@ Over the years, staff share files and never unshare them: "anyone with the link"
 
 **It is read-only.** It asks Google only for metadata scopes and cannot change a single sharing setting, by construction.
 
-## Status: early, not usable yet
+## Status: code complete, not yet verified against Google
 
-> This repository is at step 1a of its build plan. The classification engine and
-> its test suite exist and pass. **Nothing talks to Google yet**, so there is no
-> command to run. Do not expect a working tool until v0.1 is tagged.
+> Every part of v0.1 is written and tested: the classifier, the fetch layer,
+> the scan orchestrator, the store, both auth modes and the report.
+> **It has never been run against Google's live API.** The whole test suite
+> runs against fakes, by design, so the project can be built without a
+> Workspace tenant — but that means nothing here is confirmed against the real
+> thing yet. Treat v0.1 as unverified until it has been run on a real account
+> and this notice is removed.
 
 | Step | State |
 |---|---|
-| Classifier + synthetic test suite | **done** |
-| Google fetch layer, SQLite store, resume | not started |
-| `me` mode (your own Drive, OAuth) | not started |
-| `domain` mode (whole tenant, service account) | not started |
-| HTML + CSV report | not started |
+| Classifier + synthetic test suite | done |
+| Fetch layer, quota budgeting, retries | done |
+| SQLite store, checkpointing, resume | done |
+| Scan orchestration, coverage accounting | done |
+| HTML + CSV report | done |
+| `me` and `domain` auth | done |
+| **Run against a real Google account** | **not done** |
 
-## How it will work
+See [examples/sample-report.html](examples/sample-report.html) for what the
+report looks like. It is generated from synthetic data by `npm run sample`.
 
-Two modes, one scanner:
+## Using it
 
-| Mode | Auth | Scans | Who can run it |
-|---|---|---|---|
-| `--mode me` | your own Google sign-in | your own Drive | anyone, in about two minutes |
-| `--mode domain` | service account with domain-wide delegation | every user and every shared drive | a Workspace super-admin |
+```sh
+npm install
+npm run build
+```
 
-Scopes requested: `drive.metadata.readonly` and `admin.directory.user.readonly`. No file content is ever read.
+**Your own Drive**, with an ordinary Google sign-in. Create an OAuth *Desktop
+app* client in a Google Cloud project, then:
+
+```sh
+export EXPOSURE_OAUTH_CLIENT_ID=...
+export EXPOSURE_OAUTH_CLIENT_SECRET=...
+node dist/cli/main.js me
+```
+
+**A whole Workspace domain**, as a super-admin. Create a service account, grant
+it domain-wide delegation for the two scopes below in the Admin console, then:
+
+```sh
+export EXPOSURE_SERVICE_ACCOUNT_KEY=/path/to/service-account.json
+export EXPOSURE_ADMIN_SUBJECT=admin@yourdomain.com
+node dist/cli/main.js domain
+```
+
+Both write `scan-<id>.html` and `scan-<id>.csv` into `./reports`. Add `--redact`
+to replace file names with hashes and drop links, for a report you can share.
+`--resume` continues an interrupted scan from the page it stopped on.
+
+Scopes requested: `drive.metadata.readonly` and `admin.directory.user.readonly`.
+No file content is ever read. The tool refuses to start if it is handed a
+credential carrying a scope that could change anything.
 
 ## What it looks for
 
@@ -86,10 +117,13 @@ Checked 9 December 2026 by reading project READMEs and commit histories. No sour
 
 ```sh
 npm install
-npm run check   # typecheck, lint, tests
+npm run check    # typecheck, lint, 134 tests
+npm run sample   # regenerate examples/sample-report.html
 ```
 
-Requires Node 24+.
+Requires Node 24+. The only runtime dependency is `google-auth-library`
+(Apache-2.0); the store uses Node's built-in `node:sqlite`, so there is no
+native build step.
 
 ## Licence
 

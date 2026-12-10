@@ -1,0 +1,191 @@
+#!/usr/bin/env node
+/**
+ * The command line entry point: wire the pieces together, write two files,
+ * print what happened. All the logic worth testing lives elsewhere.
+ */
+
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+
+import { readServiceAccountKey, ServiceAccountTokens } from "../auth/service-account.js";
+import { UserTokens } from "../auth/oauth.js";
+import { WriteScopeRefused } from "../auth/scopes.js";
+import { Scanner } from "../core/scan.js";
+import type { ProgressEvent } from "../core/scan.js";
+import { RestDriveApi } from "../google/drive.js";
+import { GoogleHttp } from "../google/http.js";
+import type { TokenSource } from "../google/http.js";
+import { QuotaBucket } from "../google/throttle.js";
+import { renderCsv } from "../report/csv.js";
+import { renderHtml } from "../report/html.js";
+import { buildReport } from "../report/model.js";
+import { ScanStore } from "../store/db.js";
+import { HELP, parse, UsageError, validate } from "./args.js";
+import type { Options } from "./args.js";
+
+const VERSION = "0.0.0";
+
+function say(message: string): void {
+  process.stderr.write(`${message}\n`);
+}
+
+function progress(): (event: ProgressEvent) => void {
+  let files = 0;
+  let lastPhase = "";
+  return (event) => {
+    files += event.files ?? 0;
+    if (event.message && event.phase === "my-drive") {
+      say(`  ! ${event.subject ?? "unknown"}: ${event.message}`);
+      return;
+    }
+    if (event.phase !== lastPhase) {
+      lastPhase = event.phase;
+      say(`- ${event.phase}`);
+    }
+    if (files > 0 && files % 1000 === 0) say(`  ${String(files)} files so far`);
+  };
+}
+
+async function writeReport(store: ScanStore, scanId: number, options: Options): Promise<void> {
+  const model = buildReport(store, scanId, {
+    redact: options.redact,
+    maxRows: options.maxRows,
+  });
+  await mkdir(options.outDir, { recursive: true });
+  const htmlPath = join(options.outDir, `scan-${String(scanId)}.html`);
+  const csvPath = join(options.outDir, `scan-${String(scanId)}.csv`);
+  await writeFile(htmlPath, renderHtml(model), "utf8");
+  await writeFile(csvPath, renderCsv(model), "utf8");
+
+  say("");
+  say(`${String(model.filesExposed)} of ${String(model.filesScanned)} files are reachable from outside.`);
+  say(
+    `  critical ${String(model.bySeverity.critical)} · high ${String(model.bySeverity.high)} · medium ${String(model.bySeverity.medium)}`,
+  );
+  if (model.coverage.partial) {
+    say("  This scan did not see everything; the report explains what it missed.");
+  }
+  say("");
+  say(`Report: ${htmlPath}`);
+  say(`CSV:    ${csvPath}`);
+  if (!options.redact) {
+    say("These files contain real file names and addresses. Keep them where you keep company data.");
+  }
+}
+
+function httpFor(tokens: TokenSource, options: Options): GoogleHttp {
+  return new GoogleHttp({
+    tokens,
+    bucket: new QuotaBucket({ unitsPerMinute: options.unitsPerMinute }),
+    userAgent: `exposure-report/${VERSION}`,
+  });
+}
+
+async function runScan(options: Options): Promise<void> {
+  const store = new ScanStore(options.dbPath);
+  try {
+    const resumeId = options.resume ? store.latestUnfinishedScan()?.id : undefined;
+    if (options.resume && resumeId === undefined) {
+      say("Nothing to resume; starting a new scan.");
+    }
+
+    let api: RestDriveApi;
+    let subject: string | undefined;
+
+    if (options.command === "me") {
+      const tokens = new UserTokens({
+        clientId: options.clientId!,
+        clientSecret: options.clientSecret!,
+        tokenPath: options.tokenPath,
+        noBrowser: options.noBrowser,
+        log: say,
+      });
+      subject = await tokens.whoami();
+      say(`Scanning the Drive of ${subject}.`);
+      api = new RestDriveApi({ http: httpFor(tokens, options), domainAdmin: false });
+    } else {
+      const key = await readServiceAccountKey(options.serviceAccountKey!);
+      const tokens = new ServiceAccountTokens({ key, defaultSubject: options.adminSubject! });
+      say(`Scanning the whole domain as ${options.adminSubject!}.`);
+      api = new RestDriveApi({
+        http: httpFor(tokens, options),
+        adminSubject: options.adminSubject!,
+        domainAdmin: true,
+      });
+    }
+
+    const scanner = new Scanner(api, store);
+    const result = await scanner.run({
+      mode: options.command === "me" ? "me" : "domain",
+      concurrency: options.concurrency,
+      onProgress: progress(),
+      ...(subject ? { subject } : {}),
+      ...(options.adminSubject ? { adminSubject: options.adminSubject } : {}),
+      ...(resumeId === undefined ? {} : { resumeScanId: resumeId }),
+    });
+
+    await writeReport(store, result.scanId, options);
+  } finally {
+    store.close();
+  }
+}
+
+async function runReport(options: Options): Promise<void> {
+  const store = new ScanStore(options.dbPath);
+  try {
+    const scanId = options.scanId ?? store.latestUnfinishedScan()?.id;
+    if (scanId === undefined) {
+      throw new UsageError("no scan to report on; pass --scan <id>");
+    }
+    await writeReport(store, scanId, options);
+  } finally {
+    store.close();
+  }
+}
+
+export async function main(argv: readonly string[]): Promise<number> {
+  let options: Options;
+  try {
+    options = parse(argv, process.env);
+    validate(options);
+  } catch (error) {
+    say(error instanceof Error ? error.message : String(error));
+    say("");
+    say(HELP);
+    return 2;
+  }
+
+  if (options.command === "help") {
+    process.stdout.write(HELP);
+    return 0;
+  }
+  if (options.command === "version") {
+    process.stdout.write(`${VERSION}\n`);
+    return 0;
+  }
+
+  try {
+    if (options.command === "report") await runReport(options);
+    else await runScan(options);
+    return 0;
+  } catch (error) {
+    if (error instanceof WriteScopeRefused) {
+      say(error.message);
+      return 3;
+    }
+    say(`failed: ${error instanceof Error ? error.message : String(error)}`);
+    return 1;
+  }
+}
+
+const invoked = process.argv[1] !== undefined && import.meta.url.endsWith("main.js");
+if (invoked) {
+  main(process.argv.slice(2))
+    .then((code) => {
+      process.exitCode = code;
+    })
+    .catch((error: unknown) => {
+      say(`failed: ${error instanceof Error ? error.message : String(error)}`);
+      process.exitCode = 1;
+    });
+}
