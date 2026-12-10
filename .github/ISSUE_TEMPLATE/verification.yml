@@ -1,0 +1,35 @@
+name: Real-tenant verification
+description: You ran this against a live Google account and can say what matched
+labels: [verification]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the most useful kind of issue this project can get. Several
+        design decisions are marked *(to verify)* in DESIGN.md and are waiting
+        on exactly this.
+
+        **No real data, please** — counts and behaviour, not names.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Which mode did you run?
+      options: ["me", "domain"]
+    validations:
+      required: true
+  - type: textarea
+    id: matched
+    attributes:
+      label: What matched the documentation
+    validations:
+      required: true
+  - type: textarea
+    id: differed
+    attributes:
+      label: What did not match
+      description: |
+        Especially: did suspended users refuse impersonation? Did
+        includePermissionsForView=published surface published files? Did the
+        restricted scopes need any verification from Google?
+    validations:
+      required: true

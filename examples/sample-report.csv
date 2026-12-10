@@ -1,0 +1,15 @@
+severity,category,file_name,file_id,owner,grantee,role,writable,reason,modified_time,drive_id,link
+critical,departed-access,drive-marketing,drive-marketing,,dana.whitfield@northwind-example.com,organizer,true,still shared with a suspended account,,,
+critical,personal-account,Pitch deck v9,file-7,sean.whitlock@northwind-example.com,sean.whitlock.freelance@gmail.com,writer,true,shared with a personal gmail.com account,2026-11-02T11:11:00.000Z,,https://drive.google.com/file/d/file-7/view
+critical,public-discoverable,Salary bands 2027 (draft),file-1,priya.nair@northwind-example.com,,reader,false,anyone on the internet can find this in search,2026-11-28T15:02:00.000Z,,https://drive.google.com/file/d/file-1/view
+critical,public-link,Customer master list,file-3,tom.okafor@northwind-example.com,,writer,true,anyone with the link can open this,2026-09-03T08:45:00.000Z,,https://drive.google.com/file/d/file-3/view
+high,departed-access,Handover notes — payroll,file-6,alex.mercer@northwind-example.com,dana.whitfield@northwind-example.com,reader,false,still shared with a suspended account,2026-05-11T09:00:00.000Z,,https://drive.google.com/file/d/file-6/view
+high,external-domain,Rebrand creative — working folder index,file-5,mei.tanaka@northwind-example.com,brightfold-example.net,writer,true,shared with everyone at brightfold-example.net,2026-10-30T16:40:00.000Z,,https://drive.google.com/file/d/file-5/view
+high,external-domain,Supplier contract — Quillpress,file-4,lena.vasquez@northwind-example.com,quillpress-example.net,reader,false,shared with everyone at quillpress-example.net,2026-07-21T13:05:00.000Z,,https://drive.google.com/file/d/file-4/view
+high,external-user,Rebrand creative — working folder index,file-5,mei.tanaka@northwind-example.com,jess.hale@brightfold-example.net,writer,true,shared with brightfold-example.net,2026-10-30T16:40:00.000Z,,https://drive.google.com/file/d/file-5/view
+high,external-user,Brand assets — print specs,file-11,,press@quillpress-example.net,writer,true,shared with quillpress-example.net,2026-09-27T12:15:00.000Z,drive-marketing,https://drive.google.com/file/d/file-11/view
+high,external-user,drive-marketing,drive-marketing,,studio@brightfold-example.net,fileOrganizer,true,shared with brightfold-example.net,,,
+high,personal-account,Offsite photos index,file-10,mei.tanaka@northwind-example.com,mei.personal@outlook.com,reader,false,shared with a personal outlook.com account,2026-06-30T17:30:00.000Z,,https://drive.google.com/file/d/file-10/view
+high,public-link,Board pack — November,file-2,alex.mercer@northwind-example.com,,reader,false,anyone with the link can open this,2026-11-14T10:20:00.000Z,,https://drive.google.com/file/d/file-2/view
+high,published-web,Company handbook,file-8,priya.nair@northwind-example.com,,reader,false,"published to the web, readable by anyone",2026-08-19T14:00:00.000Z,,https://drive.google.com/file/d/file-8/view
+medium,external-user,Q3 revenue model,file-9,tom.okafor@northwind-example.com,rory.dean@brightfold-example.net,reader,false,shared with brightfold-example.net,2026-10-05T09:25:00.000Z,,https://drive.google.com/file/d/file-9/view
