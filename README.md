@@ -1,6 +1,20 @@
-# exposure-report
+<div align="center">
 
-Find every file in your Google Workspace Drive that is open to people who should not see it.
+<img src="assets/hero.svg" alt="exposure-report — a scan sweeping across a grid of files, lighting up the twelve that are reachable from outside" width="880">
+
+<br><br>
+
+<img src="assets/badges.svg" alt="MIT licence · Node 24+ · 151 tests passing · read-only · no telemetry" height="22">
+
+<br><br>
+
+**Find every file in your Google Workspace Drive that is open to people who should not see it.**
+
+[What it does](#what-it-does) · [Install](#install) · [What it finds](#what-it-finds) · [What it does not do](#what-it-does-not-do) · [Related work](#related-work)
+
+</div>
+
+---
 
 Over the years, staff share files and never unshare them: "anyone with the link" on a salary sheet, a contract shared to a freelancer's personal Gmail, an agency still listed on a shared drive two years after the project ended, access still held by people who left. Nobody goes back and checks.
 
@@ -8,38 +22,49 @@ Over the years, staff share files and never unshare them: "anyone with the link"
 
 **It is read-only.** It asks Google only for metadata scopes and cannot change a single sharing setting, by construction.
 
+## What it does
+
+<img src="assets/scan.svg" alt="A terminal running a domain scan: twelve of 1251 files reachable from outside — four critical, nine high, one medium" width="880">
+
+One command, two files out: a self-contained HTML report that opens offline, and a CSV for the spreadsheet people.
+
+<img src="assets/report.svg" alt="The report: a coverage banner, twelve of 1251 files exposed, four critical, nine high, one medium, and the outside domains they are shared with" width="880">
+
+Every report leads with its own **coverage** — what was scanned, what was skipped, what came back incomplete — before it shows a single number. A count of exposed files means nothing without knowing what the scan could not see.
+
+Severity never relies on colour: each band carries its own word and its own shape, so the report survives colour blindness, printing, and a screenshot pasted into a chat.
+
+> **See it for yourself:** [`examples/sample-report.html`](examples/sample-report.html) is a full report, generated from invented data by `npm run sample`. No real account was involved.
+
 ## Status: code complete, not yet verified against Google
 
-> Every part of v0.1 is written and tested: the classifier, the fetch layer,
-> the scan orchestrator, the store, both auth modes and the report.
-> **It has never been run against Google's live API.** The whole test suite
-> runs against fakes, by design, so the project can be built without a
-> Workspace tenant — but that means nothing here is confirmed against the real
-> thing yet. Treat v0.1 as unverified until it has been run on a real account
-> and this notice is removed.
+> Every part of v0.1 is written and tested: the classifier, the fetch layer, the scan orchestrator, the store, both auth modes and the report.
+> **It has never been run against Google's live API.** The whole test suite runs against fakes, by design, so the project can be built without a Workspace tenant — but that means nothing here is confirmed against the real thing yet. Treat v0.1 as unverified until it has been run on a real account and this notice is removed.
 
 | Step | State |
 |---|---|
-| Classifier + synthetic test suite | done |
-| Fetch layer, quota budgeting, retries | done |
-| SQLite store, checkpointing, resume | done |
-| Scan orchestration, coverage accounting | done |
-| HTML + CSV report | done |
-| `me` and `domain` auth | done |
-| **Run against a real Google account** | **not done** |
+| Classifier + synthetic test suite | ✅ done |
+| Fetch layer, quota budgeting, retries | ✅ done |
+| SQLite store, checkpointing, resume | ✅ done |
+| Scan orchestration, coverage accounting | ✅ done |
+| HTML + CSV report | ✅ done |
+| `me` and `domain` auth | ✅ done |
+| **Run against a real Google account** | ⬜ **not done** |
 
-See [examples/sample-report.html](examples/sample-report.html) for what the
-report looks like. It is generated from synthetic data by `npm run sample`.
-
-## Using it
+## Install
 
 ```sh
+git clone https://github.com/hamzawork903/exposure-report
+cd exposure-report
 npm install
 npm run build
 ```
 
-**Your own Drive**, with an ordinary Google sign-in — about five minutes, no
-admin rights. Full steps: [docs/setup-me.md](docs/setup-me.md).
+Requires Node 24 or newer. One runtime dependency, `google-auth-library` (Apache-2.0); the store uses Node's built-in `node:sqlite`, so there is no native build step.
+
+### Your own Drive
+
+An ordinary Google sign-in, about five minutes, no admin rights. Full steps: [docs/setup-me.md](docs/setup-me.md).
 
 ```sh
 export EXPOSURE_OAUTH_CLIENT_ID=...
@@ -47,8 +72,9 @@ export EXPOSURE_OAUTH_CLIENT_SECRET=...
 node dist/cli/main.js me
 ```
 
-**A whole Workspace domain**, as a super-admin. Full steps, including the
-domain-wide delegation grant: [docs/setup-domain.md](docs/setup-domain.md).
+### A whole Workspace domain
+
+As a super-admin, with a service account and a domain-wide delegation grant. Full steps: [docs/setup-domain.md](docs/setup-domain.md).
 
 ```sh
 export EXPOSURE_SERVICE_ACCOUNT_KEY=/path/to/service-account.json
@@ -56,38 +82,50 @@ export EXPOSURE_ADMIN_SUBJECT=admin@yourdomain.com
 node dist/cli/main.js domain
 ```
 
-Before a first scan, check the credentials without scanning anything:
+### Check the setup before scanning anything
 
 ```sh
 node dist/cli/main.js doctor
 ```
 
-It makes one of each call the scanner makes and says which worked, pairing
-Google's terse failures (`unauthorized_client` can mean four different things)
-with the setup step that usually causes them.
+It makes one of each call the scanner makes and says which worked, pairing Google's terse failures (`unauthorized_client` can mean four different things) with the setup step that usually causes them.
 
-Both scan commands write `scan-<id>.html` and `scan-<id>.csv` into `./reports`. Add `--redact`
-to replace file names with hashes and drop links, for a report you can share.
-`--resume` continues an interrupted scan from the page it stopped on.
+<details>
+<summary><b>Flags</b></summary>
 
-Scopes requested: `drive.metadata.readonly` and `admin.directory.user.readonly`.
-No file content is ever read. The tool refuses to start if it is handed a
-credential carrying a scope that could change anything.
-
-## What it looks for
-
-| Finding | Meaning |
+| Flag | What it does |
 |---|---|
-| Public and discoverable | Anyone on the internet can find it in search |
-| Anyone with the link | Anyone holding the link can open it |
-| Published to the web | Published through the Docs editors |
-| External domain | Shared with everyone at an outside company |
-| External person | Shared with a named person or group outside your domain |
-| Personal account | Shared with gmail.com, outlook.com and similar |
-| Departed staff access | Still shared with suspended or deleted accounts |
-| Owned by departed staff | Owner has left the company |
+| `--redact` | Replaces file names with hashes and drops links, for a report you can share |
+| `--resume` | Continues the last unfinished scan from the page it stopped on |
+| `--scan <id>` | Re-renders the report for an earlier scan, with no new API calls |
+| `--out <dir>` | Where the report is written (default `./reports`) |
+| `--db <path>` | The SQLite file holding scans (default `./exposure.sqlite`) |
+| `--max-rows <n>` | Rows in the HTML table; the CSV always has all (default 500) |
+| `--concurrency <n>` | How many accounts are scanned at once (default 8) |
+| `--units-per-minute <n>` | The Drive quota budget to stay inside (default 600000) |
 
-Anything granting edit rather than view access is reported one severity band higher.
+`--key` and `--admin` set the domain-mode credentials; `--client-id`, `--client-secret`, `--token` and `--no-browser` set the `me`-mode ones. `node dist/cli/main.js --help` prints all of them.
+
+Both scan commands write `scan-<id>.html` and `scan-<id>.csv` into the output directory.
+
+Scopes requested: `drive.metadata.readonly` and `admin.directory.user.readonly`. No file content is ever read. The tool refuses to start if it is handed a credential carrying a scope that could change anything.
+
+</details>
+
+## What it finds
+
+| Base severity | Finding | Meaning |
+|---|---|---|
+| ▲ critical | Public and discoverable | Anyone on the internet can find it in search |
+| ■ high | Anyone with the link | Anyone holding the link can open it |
+| ■ high | Published to the web | Published through the Docs editors |
+| ■ high | Personal account | Shared with gmail.com, outlook.com and similar |
+| ■ high | Departed staff access | Still shared with suspended or deleted accounts |
+| ● medium | External domain | Shared with everyone at an outside company |
+| ● medium | External person | Shared with a named person or group outside your domain |
+| ● medium | Owned by departed staff | Owner has left the company |
+
+Anything granting **edit** rather than view access is reported one severity band higher.
 
 ## What it does not do
 
@@ -100,15 +138,18 @@ Stated plainly, because a security tool that overstates its coverage is worse th
 5. **It does not read file content**, so it cannot tell you whether an exposed file is sensitive. That is a later stage.
 6. **A scan is a point in time.** Sharing can change the second after it finishes. Verify before acting on any finding.
 
-Every report leads with its own coverage — what was scanned, what was skipped, and what came back incomplete — before it shows a single number.
-
 ## Privacy
 
-File names, owners and email addresses are company data. Everything stays on the machine that runs the scan: there is no telemetry and no network traffic except to Google's APIs. A `--redact` flag replaces file names with hashes so a report can be shared without leaking them.
+File names, owners and email addresses are company data. Everything stays on the machine that runs the scan: there is no telemetry and no network traffic except to Google's APIs. Even the badges and figures in this README are drawn from files in this repository — nothing here calls out to a third party either. `--redact` replaces file names with hashes so a report can be shared without leaking them.
 
 ## Related work
 
 Checked 9 December 2026 by reading project READMEs and commit histories. No source code was read or run, so this table describes what each project claims.
+
+<details open>
+<summary><b>Eight closest projects, and why this one exists anyway</b></summary>
+
+<br>
 
 | Project | Licence | Covers | Why this project exists anyway |
 |---|---|---|---|
@@ -121,32 +162,29 @@ Checked 9 December 2026 by reading project READMEs and commit histories. No sour
 | Google File exposure report | n/a | Domain-wide | Built in, and good — but only on the top editions (Enterprise Plus and similar). Most small companies are on Business Starter, Standard or Plus and cannot have it |
 | Metomic, DoControl, Nightfall, Nira, Polymer | commercial | Domain-wide, with fixes | Capable and supported. They are also a sales call, a subscription, and your file index on someone else's servers |
 
+</details>
+
 **The gap:** no maintained, licensed, read-only tool covers both My Drives and shared drives across a whole domain and produces a report a non-admin can read. That is the whole scope of this project.
 
-[PRIOR-ART.md](PRIOR-ART.md) records how deeply each of these was checked, and
-is honest about where an existing tool is simply better.
+[PRIOR-ART.md](PRIOR-ART.md) records how deeply each of these was checked, and is honest about where an existing tool is simply better.
 
 ## Building
 
 ```sh
-npm install
-npm run check    # typecheck, lint, 134 tests
+npm run check    # typecheck, lint, 151 tests
 npm run sample   # regenerate examples/sample-report.html
+npm run assets   # regenerate the figures in this README
 ```
 
-Requires Node 24+. The only runtime dependency is `google-auth-library`
-(Apache-2.0); the store uses Node's built-in `node:sqlite`, so there is no
-native build step.
+The figures above are SVGs generated by [`scripts/assets/`](scripts/assets) — no screenshots to go stale, no image editor, and every number in them comes from the committed sample report.
+
+[DESIGN.md](DESIGN.md) is the long version: why each blocker was solved the way it was, and the five things still unverified against Google.
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the ground rules; the short version is
-that read-only stays read-only, no real data ever enters this repository, and
-the test suite never needs credentials.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the ground rules; the short version is that read-only stays read-only, no real data ever enters this repository, and the test suite never needs credentials.
 
-If you run this against a real tenant, saying what matched the documentation
-and what did not is the single most useful contribution right now — there is an
-issue template for it.
+If you run this against a real tenant, saying what matched the documentation and what did not is the single most useful contribution right now — there is an [issue template](.github/ISSUE_TEMPLATE) for it.
 
 Security issues: [SECURITY.md](SECURITY.md). Please report them privately.
 
