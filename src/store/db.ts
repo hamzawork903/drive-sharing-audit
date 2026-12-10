@@ -188,6 +188,31 @@ export class ScanStore {
       .run(finishedAt.toISOString(), scanId);
   }
 
+  /** How a scan was run, and whether it ever finished. */
+  scanInfo(scanId: number): { mode: string; finished: boolean } | null {
+    const row = this.#db
+      .prepare("SELECT mode, finished_at FROM scans WHERE id = ?")
+      .get(scanId) as { mode: string; finished_at: string | null } | undefined;
+    if (!row) return null;
+    return { mode: row.mode, finished: row.finished_at !== null };
+  }
+
+  /** True when this scan id exists. */
+  scanExists(scanId: number): boolean {
+    const row = this.#db.prepare("SELECT 1 AS present FROM scans WHERE id = ?").get(scanId) as
+      | { present: number }
+      | undefined;
+    return row !== undefined;
+  }
+
+  /** The id of the most recent scan, finished or not. */
+  latestScan(): number | null {
+    const row = this.#db.prepare("SELECT id FROM scans ORDER BY id DESC LIMIT 1").get() as
+      | { id: number }
+      | undefined;
+    return row?.id ?? null;
+  }
+
   /** The most recent scan that never finished, if there is one. */
   latestUnfinishedScan(): ScanRow | null {
     const row = this.#db

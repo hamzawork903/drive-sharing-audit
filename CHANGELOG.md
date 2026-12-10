@@ -33,3 +33,16 @@ All notable changes to this project are recorded here. The format follows
 - A read-only guard that refuses to start when handed a credential carrying a
   scope that could change anything.
 - `npm run sample` regenerates `examples/sample-report.html` from synthetic data.
+- `PRIOR-ART.md`, setup guides for both modes, `CONTRIBUTING.md`, `SECURITY.md`
+  and issue templates, including one asking for real-tenant verification.
+
+### Fixed
+
+- `report` with no `--scan` looked only for *unfinished* scans, so it could
+  never find a completed one.
+- Reporting on a scan id that is not in the database rendered an empty report
+  rather than failing. An empty report reads as "nothing is exposed", which is
+  the one thing this tool must never say without having looked.
+- The report recorded "complete" or "interrupted" in the field meant for the
+  scan mode. It now carries the real mode and a separate interrupted flag, and
+  an unfinished scan counts as partial coverage.

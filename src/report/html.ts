@@ -180,6 +180,10 @@ function coverageSection(model: ReportModel): string {
     lines.push(`${plural(c.incompleteSearches, "listing", "listings")} Drive reported as partial`);
   }
 
+  if (model.interrupted) {
+    lines.unshift("This scan was interrupted and never finished");
+  }
+
   const headline = c.partial
     ? "This scan did not see everything"
     : "This scan covered everything it was asked to";
@@ -292,7 +296,7 @@ export function renderHtml(model: ReportModel): string {
 <body>
 <main>
   <h1>Drive exposure report</h1>
-  <p class="sub">Scan ${number(model.scanId)} · generated ${escapeHtml(model.generatedAt.slice(0, 16).replace("T", " "))} UTC · your domains: ${escapeHtml(domains)}</p>
+  <p class="sub">Scan ${number(model.scanId)} · ${escapeHtml(model.mode)} mode · generated ${escapeHtml(model.generatedAt.slice(0, 16).replace("T", " "))} UTC · your domains: ${escapeHtml(domains)}</p>
 
   ${coverageSection(model)}
 

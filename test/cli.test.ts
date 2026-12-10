@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { parse, UsageError, validate } from "../src/cli/args.js";
+import { ScanStore } from "../src/store/db.js";
 import { assertReadOnly, isWriteScope, WriteScopeRefused } from "../src/auth/scopes.js";
 
 describe("argument parsing", () => {
@@ -79,5 +80,20 @@ describe("read-only enforcement", () => {
         "https://www.googleapis.com/auth/admin.directory.user.readonly",
       ]),
     ).not.toThrow();
+  });
+});
+
+describe("reporting on a scan that is not there", () => {
+  it("knows which scans exist", () => {
+    const store = new ScanStore(":memory:");
+    expect(store.latestScan()).toBeNull();
+    const id = store.startScan("domain", ["example.com"]);
+    store.finishScan(id);
+    expect(store.scanExists(id)).toBe(true);
+    expect(store.scanExists(id + 99)).toBe(false);
+    // A finished scan is still the latest one, which is what a report wants.
+    expect(store.latestScan()).toBe(id);
+    expect(store.latestUnfinishedScan()).toBeNull();
+    store.close();
   });
 });

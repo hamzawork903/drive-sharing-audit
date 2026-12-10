@@ -37,7 +37,10 @@ export interface FindingRow {
 
 export interface ReportModel {
   readonly scanId: number;
+  /** How the scan was run: "me" or "domain". */
   readonly mode: string;
+  /** True when the scan never reached the end. */
+  readonly interrupted: boolean;
   readonly generatedAt: string;
   readonly tenantDomains: readonly string[];
   readonly coverage: Coverage;
@@ -92,6 +95,7 @@ export function buildReport(
   scanId: number,
   options: BuildOptions = {},
 ): ReportModel {
+  const info = store.scanInfo(scanId);
   const findings = store.listFindings(scanId);
   const users = store.listUsers(scanId);
   const drives = store.listDrives(scanId);
@@ -147,6 +151,7 @@ export function buildReport(
     filesDegraded,
     incompleteSearches,
     partial:
+      (info ? !info.finished : false) ||
       skipped > 0 ||
       failed > 0 ||
       filesDegraded > 0 ||
@@ -157,7 +162,8 @@ export function buildReport(
 
   return {
     scanId,
-    mode: store.latestUnfinishedScan()?.id === scanId ? "interrupted" : "complete",
+    mode: info?.mode ?? "unknown",
+    interrupted: info ? !info.finished : false,
     generatedAt: (options.generatedAt ?? new Date()).toISOString(),
     tenantDomains: store.tenantDomains(scanId),
     coverage,

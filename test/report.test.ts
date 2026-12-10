@@ -102,6 +102,30 @@ describe("report model", () => {
     store.close();
   });
 
+  it("records how the scan was run and whether it finished", () => {
+    const { store, scanId } = seeded();
+    store.finishScan(scanId, AT);
+    const model = buildReport(store, scanId, { generatedAt: AT });
+    expect(model.mode).toBe("domain");
+    expect(model.interrupted).toBe(false);
+    store.close();
+  });
+
+  it("treats an unfinished scan as partial coverage", () => {
+    const { store, scanId } = seeded();
+    const model = buildReport(store, scanId, { generatedAt: AT });
+    expect(model.interrupted).toBe(true);
+    expect(model.coverage.partial).toBe(true);
+    store.close();
+  });
+
+  it("says in the report when a scan was interrupted", () => {
+    const { store, scanId } = seeded();
+    const html = renderHtml(buildReport(store, scanId, { generatedAt: AT }));
+    expect(html).toContain("interrupted and never finished");
+    store.close();
+  });
+
   it("marks coverage partial when a user was skipped", () => {
     const { store, scanId } = seeded();
     const model = buildReport(store, scanId, { generatedAt: AT });

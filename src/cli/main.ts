@@ -133,9 +133,15 @@ async function runScan(options: Options): Promise<void> {
 async function runReport(options: Options): Promise<void> {
   const store = new ScanStore(options.dbPath);
   try {
-    const scanId = options.scanId ?? store.latestUnfinishedScan()?.id;
+    const scanId = options.scanId ?? store.latestScan() ?? undefined;
     if (scanId === undefined) {
-      throw new UsageError("no scan to report on; pass --scan <id>");
+      throw new UsageError(`${options.dbPath} holds no scans yet; run a scan first`);
+    }
+    // Reporting on a scan that is not there must fail loudly. Rendering an
+    // empty report would say "nothing is exposed", which is the one thing
+    // this tool must never say without having looked.
+    if (!store.scanExists(scanId)) {
+      throw new UsageError(`${options.dbPath} has no scan ${String(scanId)}`);
     }
     await writeReport(store, scanId, options);
   } finally {
@@ -172,6 +178,12 @@ export async function main(argv: readonly string[]): Promise<number> {
     if (error instanceof WriteScopeRefused) {
       say(error.message);
       return 3;
+    }
+    if (error instanceof UsageError) {
+      // A usage problem found after parsing, such as naming a scan that is
+      // not in the database. The message is specific; the help text is not.
+      say(error.message);
+      return 2;
     }
     say(`failed: ${error instanceof Error ? error.message : String(error)}`);
     return 1;
