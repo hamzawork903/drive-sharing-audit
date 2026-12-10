@@ -14,5 +14,11 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
+  {
+    // Test doubles implement async interfaces with synchronous data on
+    // purpose: there is nothing to await, and faking one would hide bugs.
+    files: ["test/fakes/**"],
+    rules: { "@typescript-eslint/require-await": "off" },
+  },
   { files: ["eslint.config.js"], ...tseslint.configs.disableTypeChecked },
 );
