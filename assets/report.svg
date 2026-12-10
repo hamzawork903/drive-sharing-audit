@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460" role="img" aria-label="The report: a coverage banner, twelve of 1251 files exposed, four critical, nine high, one medium, no low, and the outside domains they are shared with">
+  <title>What the report says</title>
+  <rect width="880" height="460" rx="12" fill="#0b0b0b"/>
+  <rect x="0.5" y="0.5" width="879" height="459" rx="11.5" fill="none" stroke="rgba(255,255,255,0.09)"/>
+  
+  <rect x="28" y="22" width="824" height="86" rx="9" fill="#171717"/>
+  <path d="M29.5 31 v68" stroke="#fbb315" stroke-width="3" stroke-linecap="round"/>
+  <rect x="28.5" y="22.5" width="823" height="85" rx="8.5" fill="none" stroke="rgba(255,255,255,0.09)"/>
+  <text x="48" y="48" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="600" fill="#efefef">Coverage first: this scan did not see everything</text>
+  <text x="48" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#9c9c9c">· Users not scanned: 2&#160;&#160;&#160;&#160;· Shared drives covered by membership only: 1</text>
+  <text x="48" y="90" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#9c9c9c">· Files whose permissions could not be read: 1</text>
+  
+  <text x="28" y="164" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="50" font-weight="600" fill="#efefef">12</text>
+  <text x="98" y="160" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#9c9c9c">of 1,251 files are reachable by someone outside your organisation</text>
+  
+  <rect x="28" y="188" width="197" height="72" rx="9" fill="#171717"/>
+  <rect x="28.5" y="188.5" width="196" height="71" rx="8.5" fill="none" stroke="rgba(255,255,255,0.09)"/>
+  <text x="45" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#dc3c3d">▲</text>
+  <text x="61" y="215" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#9c9c9c">Critical</text>
+  <text x="45" y="245" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" font-weight="600" fill="#efefef">4</text>
+  <rect x="237" y="188" width="197" height="72" rx="9" fill="#171717"/>
+  <rect x="237.5" y="188.5" width="196" height="71" rx="8.5" fill="none" stroke="rgba(255,255,255,0.09)"/>
+  <text x="254" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#f18a59">■</text>
+  <text x="270" y="215" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#9c9c9c">High</text>
+  <text x="254" y="245" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" font-weight="600" fill="#efefef">9</text>
+  <rect x="446" y="188" width="197" height="72" rx="9" fill="#171717"/>
+  <rect x="446.5" y="188.5" width="196" height="71" rx="8.5" fill="none" stroke="rgba(255,255,255,0.09)"/>
+  <text x="463" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#fbb315">●</text>
+  <text x="479" y="215" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#9c9c9c">Medium</text>
+  <text x="463" y="245" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" font-weight="600" fill="#efefef">1</text>
+  <rect x="655" y="188" width="197" height="72" rx="9" fill="#171717"/>
+  <rect x="655.5" y="188.5" width="196" height="71" rx="8.5" fill="none" stroke="rgba(255,255,255,0.09)"/>
+  <text x="672" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0aac23">▬</text>
+  <text x="688" y="215" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#9c9c9c">Low</text>
+  <text x="672" y="245" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" font-weight="600" fill="#efefef">0</text>
+  <text x="28" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" letter-spacing="0.5" fill="#6f6f6f">OUTSIDE DOMAINS, BY FILES SHARED</text>
+  
+  <text x="28" y="331" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#efefef">brightfold-example.net</text>
+  <rect x="228" y="322" width="580" height="10" rx="4" fill="#1d3350" opacity="0.5"/>
+  <rect x="228" y="322" width="580.0" height="10" rx="4" fill="#3a8ae0">
+    <animate attributeName="width" dur="8s" repeatCount="indefinite" keyTimes="0.0000;0.0313;0.1250;1.0000"
+      calcMode="spline" keySplines="0 0 1 1;.2 .8 .2 1;0 0 1 1" values="0;0;580.0;580.0"/>
+  </rect>
+  <text x="820" y="331" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9c9c9c">3
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete"
+      keyTimes="0;0.1250;1" values="0;1;1"/>
+  </text>
+  <text x="28" y="357" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#efefef">quillpress-example.net</text>
+  <rect x="228" y="348" width="580" height="10" rx="4" fill="#1d3350" opacity="0.5"/>
+  <rect x="228" y="348" width="386.7" height="10" rx="4" fill="#3a8ae0">
+    <animate attributeName="width" dur="8s" repeatCount="indefinite" keyTimes="0.0000;0.0462;0.1400;1.0000"
+      calcMode="spline" keySplines="0 0 1 1;.2 .8 .2 1;0 0 1 1" values="0;0;386.7;386.7"/>
+  </rect>
+  <text x="820" y="357" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9c9c9c">2
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete"
+      keyTimes="0;0.1400;1" values="0;1;1"/>
+  </text>
+  <text x="28" y="383" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#efefef">gmail.com</text>
+  <rect x="228" y="374" width="580" height="10" rx="4" fill="#1d3350" opacity="0.5"/>
+  <rect x="228" y="374" width="193.3" height="10" rx="4" fill="#3a8ae0">
+    <animate attributeName="width" dur="8s" repeatCount="indefinite" keyTimes="0.0000;0.0612;0.1550;1.0000"
+      calcMode="spline" keySplines="0 0 1 1;.2 .8 .2 1;0 0 1 1" values="0;0;193.3;193.3"/>
+  </rect>
+  <text x="820" y="383" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9c9c9c">1
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete"
+      keyTimes="0;0.1550;1" values="0;1;1"/>
+  </text>
+  <text x="28" y="409" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#efefef">outlook.com</text>
+  <rect x="228" y="400" width="580" height="10" rx="4" fill="#1d3350" opacity="0.5"/>
+  <rect x="228" y="400" width="193.3" height="10" rx="4" fill="#3a8ae0">
+    <animate attributeName="width" dur="8s" repeatCount="indefinite" keyTimes="0.0000;0.0762;0.1700;1.0000"
+      calcMode="spline" keySplines="0 0 1 1;.2 .8 .2 1;0 0 1 1" values="0;0;193.3;193.3"/>
+  </rect>
+  <text x="820" y="409" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9c9c9c">1
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete"
+      keyTimes="0;0.1700;1" values="0;1;1"/>
+  </text>
+</svg>
