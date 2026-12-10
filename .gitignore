@@ -1,0 +1,39 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+token*.json
+
+# dependencies and builds
+node_modules/
+dist/
+build/
+coverage/
+.turbo/
+.next/
+
+# logs and local data
+*.log
+*.sqlite
+*.sqlite-journal
+*.db
+tmp/
+
+# scan output: contains real file names, owners and email addresses
+reports/
+scans/
+*.scan.json
+
+# private test data
+fixtures/private/
+
+# editor, OS and AI tool files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
