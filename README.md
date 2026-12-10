@@ -38,8 +38,8 @@ npm install
 npm run build
 ```
 
-**Your own Drive**, with an ordinary Google sign-in. Create an OAuth *Desktop
-app* client in a Google Cloud project, then:
+**Your own Drive**, with an ordinary Google sign-in — about five minutes, no
+admin rights. Full steps: [docs/setup-me.md](docs/setup-me.md).
 
 ```sh
 export EXPOSURE_OAUTH_CLIENT_ID=...
@@ -47,8 +47,8 @@ export EXPOSURE_OAUTH_CLIENT_SECRET=...
 node dist/cli/main.js me
 ```
 
-**A whole Workspace domain**, as a super-admin. Create a service account, grant
-it domain-wide delegation for the two scopes below in the Admin console, then:
+**A whole Workspace domain**, as a super-admin. Full steps, including the
+domain-wide delegation grant: [docs/setup-domain.md](docs/setup-domain.md).
 
 ```sh
 export EXPOSURE_SERVICE_ACCOUNT_KEY=/path/to/service-account.json
@@ -113,6 +113,9 @@ Checked 9 December 2026 by reading project READMEs and commit histories. No sour
 
 **The gap:** no maintained, licensed, read-only tool covers both My Drives and shared drives across a whole domain and produces a report a non-admin can read. That is the whole scope of this project.
 
+[PRIOR-ART.md](PRIOR-ART.md) records how deeply each of these was checked, and
+is honest about where an existing tool is simply better.
+
 ## Building
 
 ```sh
@@ -124,6 +127,18 @@ npm run sample   # regenerate examples/sample-report.html
 Requires Node 24+. The only runtime dependency is `google-auth-library`
 (Apache-2.0); the store uses Node's built-in `node:sqlite`, so there is no
 native build step.
+
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the ground rules; the short version is
+that read-only stays read-only, no real data ever enters this repository, and
+the test suite never needs credentials.
+
+If you run this against a real tenant, saying what matched the documentation
+and what did not is the single most useful contribution right now — there is an
+issue template for it.
+
+Security issues: [SECURITY.md](SECURITY.md). Please report them privately.
 
 ## Licence
 
