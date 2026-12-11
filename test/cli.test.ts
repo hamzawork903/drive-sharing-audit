@@ -54,6 +54,15 @@ describe("argument parsing", () => {
   it("needs no credentials to re-render a report", () => {
     expect(() => validate(parse(["report"]))).not.toThrow();
   });
+  it("treats --version as version, not help", () => {
+    // --version carries no positional, and no positional otherwise means
+    // help, so the order of those two checks is the whole bug.
+    expect(parse(["--version"], {}).command).toBe("version");
+    expect(parse(["version"], {}).command).toBe("version");
+    expect(parse([], {}).command).toBe("help");
+    expect(parse(["--help"], {}).command).toBe("help");
+  });
+
 });
 
 describe("read-only enforcement", () => {

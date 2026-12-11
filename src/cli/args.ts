@@ -101,8 +101,10 @@ export function parse(argv: readonly string[], env: NodeJS.ProcessEnv = {}): Opt
 
   const first = positionals[0];
   let command: Command;
-  if (values.help === true || first === "help" || first === undefined) command = "help";
-  else if (values.version === true || first === "version") command = "version";
+  // --version is checked first: it comes with no positional, and "no
+  // positional" is also what means help.
+  if (values.version === true || first === "version") command = "version";
+  else if (values.help === true || first === "help" || first === undefined) command = "help";
   else if (first === "me" || first === "domain" || first === "report" || first === "doctor") {
     command = first;
   }

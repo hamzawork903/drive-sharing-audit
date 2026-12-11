@@ -55,6 +55,9 @@ against Google's live API**. See the status notice in the README.
 
 ### Fixed
 
+- `--version` printed the help text. It carries no positional argument, and
+  "no positional" is also what means help, so the order of those two checks
+  decided it. Found by running the built CLI from a clean clone.
 - `report` with no `--scan` looked only for *unfinished* scans, so it could
   never find a completed one.
 - Reporting on a scan id that is not in the database rendered an empty report
