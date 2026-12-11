@@ -6,6 +6,13 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.1.0] — 2026-12-10
+
+First release. Code complete and tested against fakes; **not yet verified
+against Google's live API**. See the status notice in the README.
+
 ### Added
 
 - Classification engine: a pure function from a file, its permissions and a
