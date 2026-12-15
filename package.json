@@ -4,6 +4,24 @@
   "private": true,
   "description": "Self-hosted sharing-exposure reports for Google Workspace Drive. Read-only.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamzawork903/drive-sharing-audit.git"
+  },
+  "homepage": "https://github.com/hamzawork903/drive-sharing-audit#readme",
+  "bugs": {
+    "url": "https://github.com/hamzawork903/drive-sharing-audit/issues"
+  },
+  "keywords": [
+    "google-drive",
+    "google-workspace",
+    "sharing",
+    "permissions",
+    "security-audit",
+    "data-exposure",
+    "cli",
+    "read-only"
+  ],
   "type": "module",
   "engines": {
     "node": ">=24"
