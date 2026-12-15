@@ -8,6 +8,10 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- `RELEASING.md`: how to cut a version, and why `"private": true` stays in
+  `package.json` until the tool has been run once against a real Google
+  account. A `prepublishOnly` script now runs the full check and a clean build,
+  so a stale `dist/` cannot be published by accident.
 - A landing page under `docs/`, ready for GitHub Pages, and a copy of the
   sample report served beside it as a live demo. `npm run sample` writes both
   copies from one generator, so they cannot disagree.

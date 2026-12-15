@@ -78,6 +78,13 @@ rebuilt with `npm run assets`. Edit the generator, never the SVG. Two rules:
 No image is fetched from a third party, badges included. A tool that promises
 no third-party traffic should not have a README that makes any.
 
+## Releasing
+
+[RELEASING.md](RELEASING.md) has the steps, and the reason this package is not
+on npm yet. The short version: it is not published until it has been run once
+against a real Google account, because `npx` removes the barrier that currently
+stops anyone reaching a scan without reading the status notice first.
+
 ## Licence
 
 By contributing you agree your work is published under the MIT licence in

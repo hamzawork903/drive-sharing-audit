@@ -34,6 +34,9 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -42,7 +45,8 @@
     "test:watch": "vitest",
     "check": "npm run typecheck && npm run lint && npm run test",
     "sample": "tsx scripts/make-sample.ts",
-    "assets": "node scripts/assets/hero.mjs assets && node scripts/assets/scan.mjs assets && node scripts/assets/report.mjs assets && node scripts/assets/flow.mjs assets && node scripts/assets/badges.mjs assets"
+    "assets": "node scripts/assets/hero.mjs assets && node scripts/assets/scan.mjs assets && node scripts/assets/report.mjs assets && node scripts/assets/flow.mjs assets && node scripts/assets/badges.mjs assets",
+    "prepublishOnly": "npm run check && npm run build"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
