@@ -77,7 +77,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <rect x="0" y="0" width="${W}" height="34" rx="12" fill="${C.chrome}"/>
   <rect x="0" y="22" width="${W}" height="12" fill="${C.chrome}"/>
   <circle cx="20" cy="17" r="5" fill="#f05c4e"/><circle cx="38" cy="17" r="5" fill="#f2b937"/><circle cx="56" cy="17" r="5" fill="#4ec44a"/>
-  <text x="${W / 2}" y="21" text-anchor="middle" font-family="${SANS}" font-size="11.5" fill="${C.ink3}">exposure-report — domain scan</text>
+  <text x="${W / 2}" y="21" text-anchor="middle" font-family="${SANS}" font-size="11.5" fill="${C.ink3}">drive-sharing-audit — domain scan</text>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="11.5" fill="none" stroke="${C.ring}"/>
 
   <text x="${X}" y="52" font-family="${MONO}" font-size="${FS}" fill="${C.prompt}">$</text>

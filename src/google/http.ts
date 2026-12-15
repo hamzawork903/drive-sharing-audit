@@ -98,7 +98,7 @@ export class GoogleHttp {
     this.#bucket = options.bucket;
     this.#fetch = options.fetcher ?? ((url, init) => fetch(url, init));
     this.#retry = { ...(options.clock ? { clock: options.clock } : {}), ...options.retry };
-    this.#userAgent = options.userAgent ?? "exposure-report";
+    this.#userAgent = options.userAgent ?? "drive-sharing-audit";
   }
 
   async get<T>(request: GetRequest): Promise<T> {

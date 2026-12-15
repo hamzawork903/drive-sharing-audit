@@ -58,8 +58,8 @@ Authorise. Changes can take a few minutes to take effect.
 ## 3. Check it before scanning
 
 ```sh
-export EXPOSURE_SERVICE_ACCOUNT_KEY=/secure/path/service-account.json
-export EXPOSURE_ADMIN_SUBJECT=you@yourdomain.com
+export DRIVE_AUDIT_SERVICE_ACCOUNT_KEY=/secure/path/service-account.json
+export DRIVE_AUDIT_ADMIN_SUBJECT=you@yourdomain.com
 node dist/cli/main.js doctor
 ```
 
@@ -77,7 +77,7 @@ broken credential wastes a long run and produces a report full of gaps.
 node dist/cli/main.js domain
 ```
 
-`EXPOSURE_ADMIN_SUBJECT` must be a **super-admin**. It is the account
+`DRIVE_AUDIT_ADMIN_SUBJECT` must be a **super-admin**. It is the account
 impersonated for the directory listing and for reading shared drives as a
 domain administrator.
 
@@ -89,7 +89,7 @@ Useful flags:
 | `--units-per-minute <n>` | Quota budget. Default 600,000, about 60% of the usual project allowance |
 | `--resume` | Continue the last unfinished scan from the page it stopped on |
 | `--redact` | Replace file names with hashes and drop links, for a report you can share |
-| `--db <path>` | Where the scan is stored. Defaults to `./exposure.sqlite` |
+| `--db <path>` | Where the scan is stored. Defaults to `./drive-audit.sqlite` |
 
 ## What it will not reach, and why
 

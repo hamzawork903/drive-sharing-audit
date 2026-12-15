@@ -36,8 +36,8 @@ Copy the client ID and client secret.
 ## 4. Run it
 
 ```sh
-export EXPOSURE_OAUTH_CLIENT_ID='...'
-export EXPOSURE_OAUTH_CLIENT_SECRET='...'
+export DRIVE_AUDIT_OAUTH_CLIENT_ID='...'
+export DRIVE_AUDIT_OAUTH_CLIENT_SECRET='...'
 node dist/cli/main.js me
 ```
 
@@ -56,7 +56,7 @@ The report lands in `./reports`.
 ## About the token file
 
 After the first sign-in, a refresh token is saved to
-`~/.config/exposure-report/token.json` with permissions `0600`.
+`~/.config/drive-sharing-audit/token.json` with permissions `0600`.
 
 **That file is a credential.** Anyone who copies it can read the metadata of
 every file you own until it is revoked. To revoke it, delete the file and

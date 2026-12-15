@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security issues privately through GitHub's
-[security advisories](https://github.com/hamzawork903/exposure-report/security/advisories/new)
+[security advisories](https://github.com/hamzawork903/drive-sharing-audit/security/advisories/new)
 rather than in a public issue.
 
 Please include what the problem is, how to reproduce it, and what an attacker

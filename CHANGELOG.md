@@ -6,7 +6,12 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- Renamed from `exposure-report` to `drive-sharing-audit`. The old name said
+  nothing about Google Drive or about sharing, so nobody could tell what the
+  tool did from a search result. The environment variables move with it
+  (`DRIVE_AUDIT_*`), as does the default database name. Nothing else changes.
 
 ## [0.1.0] — 2026-12-10
 

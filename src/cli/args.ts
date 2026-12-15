@@ -29,16 +29,19 @@ export interface Options {
 
 export class UsageError extends Error {}
 
-export const HELP = `exposure-report — find files in Google Drive that are open to the wrong people
+export const HELP = `drive-sharing-audit — find files in Google Drive that are open to the wrong people
 
 USAGE
-  exposure-report me        [options]   scan your own Drive, with an ordinary Google sign-in
-  exposure-report domain    [options]   scan every account and shared drive (Workspace admin)
-  exposure-report report    [options]   re-render a report from a previous scan
-  exposure-report doctor    [options]   check the credentials and say what is reachable
+  drive-sharing-audit <command> [options]
+
+COMMANDS
+  me        scan your own Drive, with an ordinary Google sign-in
+  domain    scan every account and shared drive (Workspace admin)
+  report    re-render a report from a previous scan
+  doctor    check the credentials and say what is reachable
 
 OPTIONS
-  --db <path>            where the scan is stored            (default ./exposure.sqlite)
+  --db <path>            where the scan is stored            (default ./drive-audit.sqlite)
   --out <dir>            where the report is written         (default ./reports)
   --scan <id>            which scan to report on             (default the most recent)
   --redact               replace file names with hashes, and drop links
@@ -48,12 +51,12 @@ OPTIONS
   --resume               continue the last unfinished scan
 
   domain mode:
-  --key <path>           service account key file   (env EXPOSURE_SERVICE_ACCOUNT_KEY)
-  --admin <email>        admin to impersonate       (env EXPOSURE_ADMIN_SUBJECT)
+  --key <path>           service account key file   (env DRIVE_AUDIT_SERVICE_ACCOUNT_KEY)
+  --admin <email>        admin to impersonate       (env DRIVE_AUDIT_ADMIN_SUBJECT)
 
   me mode:
-  --client-id <id>       OAuth client id            (env EXPOSURE_OAUTH_CLIENT_ID)
-  --client-secret <s>    OAuth client secret        (env EXPOSURE_OAUTH_CLIENT_SECRET)
+  --client-id <id>       OAuth client id            (env DRIVE_AUDIT_OAUTH_CLIENT_ID)
+  --client-secret <s>    OAuth client secret        (env DRIVE_AUDIT_OAUTH_CLIENT_SECRET)
   --token <path>         where the refresh token is kept
   --no-browser           print the sign-in URL instead of opening a browser
 
@@ -71,7 +74,7 @@ function positiveInt(value: string | undefined, fallback: number, name: string):
 }
 
 export function defaultTokenPath(): string {
-  return join(homedir(), ".config", "exposure-report", "token.json");
+  return join(homedir(), ".config", "drive-sharing-audit", "token.json");
 }
 
 export function parse(argv: readonly string[], env: NodeJS.ProcessEnv = {}): Options {
@@ -115,7 +118,7 @@ export function parse(argv: readonly string[], env: NodeJS.ProcessEnv = {}): Opt
 
   return {
     command,
-    dbPath: values.db ?? "./exposure.sqlite",
+    dbPath: values.db ?? "./drive-audit.sqlite",
     outDir: values.out ?? "./reports",
     redact: values.redact === true,
     maxRows: positiveInt(values["max-rows"], 500, "max-rows"),
@@ -123,10 +126,10 @@ export function parse(argv: readonly string[], env: NodeJS.ProcessEnv = {}): Opt
     resume: values.resume === true,
     scanId,
     unitsPerMinute: positiveInt(values["units-per-minute"], 600_000, "units-per-minute"),
-    serviceAccountKey: values.key ?? env["EXPOSURE_SERVICE_ACCOUNT_KEY"],
-    adminSubject: values.admin ?? env["EXPOSURE_ADMIN_SUBJECT"],
-    clientId: values["client-id"] ?? env["EXPOSURE_OAUTH_CLIENT_ID"],
-    clientSecret: values["client-secret"] ?? env["EXPOSURE_OAUTH_CLIENT_SECRET"],
+    serviceAccountKey: values.key ?? env["DRIVE_AUDIT_SERVICE_ACCOUNT_KEY"],
+    adminSubject: values.admin ?? env["DRIVE_AUDIT_ADMIN_SUBJECT"],
+    clientId: values["client-id"] ?? env["DRIVE_AUDIT_OAUTH_CLIENT_ID"],
+    clientSecret: values["client-secret"] ?? env["DRIVE_AUDIT_OAUTH_CLIENT_SECRET"],
     tokenPath: values.token ?? defaultTokenPath(),
     noBrowser: values["no-browser"] === true,
   };
@@ -146,16 +149,16 @@ export function validate(options: Options): void {
   }
   if (options.command === "domain") {
     if (!options.serviceAccountKey) {
-      throw new UsageError("domain mode needs --key (or EXPOSURE_SERVICE_ACCOUNT_KEY)");
+      throw new UsageError("domain mode needs --key (or DRIVE_AUDIT_SERVICE_ACCOUNT_KEY)");
     }
     if (!options.adminSubject) {
-      throw new UsageError("domain mode needs --admin (or EXPOSURE_ADMIN_SUBJECT)");
+      throw new UsageError("domain mode needs --admin (or DRIVE_AUDIT_ADMIN_SUBJECT)");
     }
   }
   if (options.command === "me") {
     if (!options.clientId || !options.clientSecret) {
       throw new UsageError(
-        "me mode needs --client-id and --client-secret (or EXPOSURE_OAUTH_CLIENT_ID / EXPOSURE_OAUTH_CLIENT_SECRET)",
+        "me mode needs --client-id and --client-secret (or DRIVE_AUDIT_OAUTH_CLIENT_ID / DRIVE_AUDIT_OAUTH_CLIENT_SECRET)",
       );
     }
   }

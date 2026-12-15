@@ -38,7 +38,7 @@ interface StoredToken {
 }
 
 const PAGE = (message: string): string =>
-  `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>exposure-report</title></head>
+  `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>drive-sharing-audit</title></head>
 <body style="font:16px system-ui;padding:40px"><p>${message}</p></body></html>`;
 
 function openBrowser(url: string): void {

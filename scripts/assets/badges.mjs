@@ -6,7 +6,7 @@ const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 const PILLS = [
   ["licence", "MIT", "#0aac23"],
   ["node", "24+", "#3a8ae0"],
-  ["tests", "151 passing", "#0aac23"],
+  ["tests", "152 passing", "#0aac23"],
   ["access", "read-only", "#3a8ae0"],
   ["telemetry", "none", "#6f6f6f"],
 ];
@@ -27,8 +27,8 @@ for (const [key, val, colour] of PILLS) {
   x += kw + vw + GAP;
 }
 const W = Math.ceil(x - GAP);
-writeFileSync(`${OUT}/badges.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="MIT licence, Node 24 or newer, 151 tests passing, read-only access, no telemetry">
-  <title>MIT · Node 24+ · 151 tests passing · read-only · no telemetry</title>
+writeFileSync(`${OUT}/badges.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="MIT licence, Node 24 or newer, 152 tests passing, read-only access, no telemetry">
+  <title>MIT · Node 24+ · 152 tests passing · read-only · no telemetry</title>
   ${parts.join("\n  ")}
 </svg>
 `);

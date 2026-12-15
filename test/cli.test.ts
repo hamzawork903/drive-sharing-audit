@@ -19,8 +19,8 @@ describe("argument parsing", () => {
 
   it("falls back to environment variables for credentials", () => {
     const options = parse(["domain"], {
-      EXPOSURE_SERVICE_ACCOUNT_KEY: "/keys/sa.json",
-      EXPOSURE_ADMIN_SUBJECT: "admin@example.com",
+      DRIVE_AUDIT_SERVICE_ACCOUNT_KEY: "/keys/sa.json",
+      DRIVE_AUDIT_ADMIN_SUBJECT: "admin@example.com",
     });
     expect(options.serviceAccountKey).toBe("/keys/sa.json");
     expect(options.adminSubject).toBe("admin@example.com");
@@ -28,7 +28,7 @@ describe("argument parsing", () => {
 
   it("prefers an explicit flag over the environment", () => {
     const options = parse(["domain", "--admin", "flag@example.com"], {
-      EXPOSURE_ADMIN_SUBJECT: "env@example.com",
+      DRIVE_AUDIT_ADMIN_SUBJECT: "env@example.com",
     });
     expect(options.adminSubject).toBe("flag@example.com");
   });
