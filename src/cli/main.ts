@@ -24,7 +24,7 @@ import { HELP, parse, UsageError, validate } from "./args.js";
 import { renderChecks, runDoctor } from "./doctor.js";
 import type { Options } from "./args.js";
 
-const VERSION = "0.0.0";
+const VERSION = "0.1.0";
 
 function say(message: string): void {
   process.stderr.write(`${message}\n`);

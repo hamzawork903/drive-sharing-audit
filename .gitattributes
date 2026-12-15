@@ -1,0 +1,7 @@
+# Keep line endings stable across Windows, macOS and Linux, so that
+# regenerating the sample report or the README figures never shows up as a
+# whole-file diff.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
