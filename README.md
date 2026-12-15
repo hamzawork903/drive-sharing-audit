@@ -2,6 +2,13 @@
   <img src="assets/hero.svg" width="880" alt="drive-sharing-audit — a scan sweeping across a grid of files, lighting up the twelve that are reachable from outside">
 </p>
 
+<h1 align="center">drive-sharing-audit</h1>
+
+<p align="center">
+  <b>Audit Google Drive sharing across a Google Workspace domain.</b><br>
+  Public links, external companies, personal accounts, and access still held by people who left.
+</p>
+
 <p align="center">
   <b><a href="#the-problem">Why</a></b> ·
   <b><a href="#see-it-work">See it work</a></b> ·
@@ -162,6 +169,29 @@ Stated plainly, because a security tool that overstates its coverage is worse th
 4. **Personal-account detection is a heuristic**, a hand-maintained list of consumer email domains. It will miss some and mislabel others.
 5. **It does not read file content**, so it cannot tell you whether an exposed file is sensitive. That is a later stage.
 6. **A scan is a point in time.** Sharing can change the second after it finishes. Verify before acting on any finding.
+
+## Questions people actually ask
+
+**How do I find publicly shared files in Google Drive?**
+Run `drive-sharing-audit me` for your own Drive, or `domain` for every account in the Workspace. Anything shared with "anyone with the link" or published to the web comes back as a finding, with the file, the owner and a link.
+
+**Can I see which files are shared outside my company?**
+Yes — that is the main job. External domains, named outside people, and personal accounts like gmail.com and outlook.com are each reported separately, because they are different problems.
+
+**Does it change or fix the sharing?**
+No. It is read-only by construction: it requests metadata scopes only, and refuses to start if handed a credential carrying a scope that could change anything. Fixing is a later stage, and it will always be opt-in.
+
+**Do I need to be a Workspace admin?**
+Only for `domain` mode. `me` mode works with an ordinary Google sign-in and covers the Drive of whoever signs in.
+
+**Does it read my files?**
+No. It reads permissions, not content — so it can tell you a file is exposed, but not whether it is sensitive.
+
+**Where does my data go?**
+Nowhere. Everything stays on the machine that runs the scan; the only network traffic is to Google's APIs. There is no telemetry, and `--redact` replaces file names with hashes so a report can be shared safely.
+
+**Does it cover shared drives?**
+Membership of every shared drive in the domain, always. File-level findings inside a shared drive need access to that drive — the report says which drives were covered at which level rather than quietly skipping them.
 
 ## Privacy
 
