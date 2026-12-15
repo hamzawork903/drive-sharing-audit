@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { parse, UsageError, validate } from "../src/cli/args.js";
 import { ScanStore } from "../src/store/db.js";
 import { assertReadOnly, isWriteScope, WriteScopeRefused } from "../src/auth/scopes.js";
+import { browserCommand } from "../src/auth/oauth.js";
 
 describe("argument parsing", () => {
   it("shows help when given nothing", () => {
@@ -104,5 +105,29 @@ describe("reporting on a scan that is not there", () => {
     expect(store.latestScan()).toBe(id);
     expect(store.latestUnfinishedScan()).toBeNull();
     store.close();
+  });
+});
+
+describe("opening the browser for sign-in", () => {
+  const url =
+    "https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent&response_type=code&client_id=x";
+
+  it("keeps the whole URL on Windows, where & would end the command", () => {
+    // Found by running it: cmd.exe cut the URL at the first & and Google
+    // answered "Required parameter is missing: response_type".
+    const { command, args, verbatim } = browserCommand("win32", url);
+    expect(command).toBe("cmd");
+    expect(verbatim).toBe(true);
+    expect(args.at(-1)).toBe(`"${url}"`);
+    expect(args.join(" ")).toContain("response_type=code");
+  });
+
+  it("passes the URL straight through elsewhere", () => {
+    expect(browserCommand("darwin", url)).toEqual({ command: "open", args: [url], verbatim: false });
+    expect(browserCommand("linux", url)).toEqual({
+      command: "xdg-open",
+      args: [url],
+      verbatim: false,
+    });
   });
 });

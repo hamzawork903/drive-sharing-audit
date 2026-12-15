@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/badges.svg" alt="MIT licence · Node 24+ · 152 tests passing · read-only · no telemetry" height="22">
+  <img src="assets/badges.svg" alt="MIT licence · Node 24+ · 156 tests passing · read-only · no telemetry" height="22">
 </p>
 
 <p align="center">
@@ -58,10 +58,18 @@ Severity never relies on colour: each band carries its own word and its own shap
 
 > **See it for yourself:** [**open the live sample report**](https://hamzawork903.github.io/drive-sharing-audit/docs/demo.html) — a complete report in your browser, nothing to install. It is generated from invented data by `npm run sample`; no real account was involved, and every name in it is made up. The same file is committed at [`examples/sample-report.html`](examples/sample-report.html).
 
-## Status: code complete, not yet verified against Google
+## Status: `me` mode verified against Google, `domain` mode not yet
 
-> Every part of v0.1 is written and tested: the classifier, the fetch layer, the scan orchestrator, the store, both auth modes and the report.
-> **It has never been run against Google's live API.** The whole test suite runs against fakes, by design, so the project can be built without a Workspace tenant — but that means nothing here is confirmed against the real thing yet. Treat v0.1 as unverified until it has been run on a real account and this notice is removed.
+> On 15 December 2026 `me` mode was run end to end against a real Google
+> account for the first time: sign-in, 69 files read, 47 of them reported as
+> reachable from outside. **It found three real bugs that no amount of testing
+> against fakes had caught** — they are listed below and all three are fixed.
+>
+> **`domain` mode has still never been run.** It needs a Google Workspace
+> tenant with a super-admin, and nobody has pointed one at this yet. The
+> service-account path, domain-wide delegation, directory listing and shared
+> drives are all unverified. If you run it, please say what happened — there
+> is an issue template for exactly that.
 
 | Step | State |
 |---|---|
@@ -70,8 +78,37 @@ Severity never relies on colour: each band carries its own word and its own shap
 | SQLite store, checkpointing, resume | ✅ done |
 | Scan orchestration, coverage accounting | ✅ done |
 | HTML + CSV report | ✅ done |
-| `me` and `domain` auth | ✅ done |
-| **Run against a real Google account** | ⬜ **not done** |
+| **`me` mode against a real Google account** | ✅ **done — 15 Dec 2026** |
+| **`domain` mode against a real Workspace** | ⬜ **not done** |
+
+<details>
+<summary><b>What the first real run broke</b></summary>
+
+<br>
+
+Three bugs, none of which a fake could have exposed:
+
+1. **Sign-in never worked on Windows.** The browser was launched through
+   `cmd.exe`, where `&` ends a command, so it received the OAuth URL truncated
+   at the first parameter and Google answered *"Required parameter is missing:
+   response_type"*. Nobody on Windows could have signed in.
+2. **Reading your own address failed.** It asked Google's OpenID userinfo
+   endpoint, which needs an identity scope this tool deliberately does not
+   request. It now asks Drive's own `about.get`, inside the one scope it
+   already holds — no extra consent.
+3. **A personal account was treated as an organisation.** `me` mode took the
+   domain of the signed-in address as "the tenant", so on a `gmail.com`
+   account every other Gmail user counted as a colleague. Sharing with a
+   friend was invisible. On the test account this hid **18 exposed files and
+   14 critical findings** — a silent miss, which is the worst answer this tool
+   can give.
+
+A fourth thing was wrong by design rather than by accident: `me` mode tried to
+list shared drives, which `drive.metadata.readonly` does not permit. Rather
+than widen the scope, `me` mode now states plainly that shared drives are out
+of its reach, and the report counts that as incomplete coverage.
+
+</details>
 
 ## Quick start
 
@@ -138,7 +175,7 @@ Scopes requested: `drive.metadata.readonly` and `admin.directory.user.readonly`.
 
 <img src="assets/flow.svg" alt="How a scan runs: sign in with read-only scopes, read the directory, read files and their sharing, classify with a pure function, write an HTML and CSV report" width="880">
 
-The classifier is a **pure function** — a file, its permissions and a directory snapshot in, a list of findings out. It makes no network calls, so the part that can be wrong about your files is also the part that is cheapest to test: 32 of the 152 tests are aimed straight at it.
+The classifier is a **pure function** — a file, its permissions and a directory snapshot in, a list of findings out. It makes no network calls, so the part that can be wrong about your files is also the part that is cheapest to test: 34 of the 156 tests are aimed straight at it.
 
 Everything that touches Google is budgeted in Google's own **quota units** rather than call counts, retries with full jitter, and checkpoints its page cursors to SQLite as it goes. A scan that dies at user 400 of 500 resumes mid-listing with `--resume` instead of starting again.
 
@@ -226,7 +263,7 @@ Checked 9 December 2026 by reading project READMEs and commit histories. No sour
 ## Building
 
 ```sh
-npm run check    # typecheck, lint, 152 tests
+npm run check    # typecheck, lint, 156 tests
 npm run sample   # regenerate examples/sample-report.html
 npm run assets   # regenerate the figures in this README
 ```

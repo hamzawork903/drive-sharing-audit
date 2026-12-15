@@ -277,11 +277,30 @@ Classifier first, network second, is deliberate: it front-loads the part that ca
 
 ## 10. Phase 1: what still must be checked
 
-Reduced from eight items to five; the rest were answered above.
+**Updated 15 December 2026, after the first real run.** `me` mode was run end
+to end against a personal Google account: 69 files read, 47 reported exposed.
+That answered item 3 and changed the shape of the list; it also found three
+bugs, recorded in the README. Items 1, 2 and 4 still need a Workspace tenant.
+
+**Answered**
+
+3. ~~**Restricted-scope verification**~~ — answered. A Desktop OAuth client in
+   a self-made Cloud project, consent screen left in *Testing* with the author
+   as the only test user, reaches `drive.metadata.readonly` immediately. No
+   verification, no CASA assessment, no waiting. Setup is minutes **[run]**.
+   This is the single biggest adoption risk retired.
+
+   Also learned, unprompted: `drives.list` is **not** covered by
+   `drive.metadata.readonly`. `me` mode therefore cannot see shared drives at
+   all, and widening the scope to reach them would cost every user more access
+   than the tool needs. `me` mode now says so and counts it as missing
+   coverage rather than reporting zero drives **[run]**.
+
+**Still open** — all three need a Workspace tenant, which nobody has pointed at
+this yet.
 
 1. **Suspended-user impersonation.** Confirm it fails and with which error. Current evidence is third-party **[report]**. Drives the whole of B7.
 2. **`includePermissionsForView=published`** — does it actually surface published-to-web state, and under `drive.metadata.readonly`? Decides B4 and whether `--deep` is needed.
-3. **Restricted-scope verification** — confirm that a self-hosted, internal-only Cloud project needs no Google verification or CASA assessment. Decides whether setup is minutes or weeks (B5).
 4. **Quota model** — which model a new project gets, and whether per-impersonated-user allowances really are separate. Sets the concurrency default (B6).
 5. **GAM's exact Drive reporting commands** — read the GAMADV-XTD3 wiki pages on `print filelist`, `permissionmatch` and `showshareddrivepermissions` properly, so the "what we do differently" claim is specific and GAM is credited accurately, not strawmanned.
 

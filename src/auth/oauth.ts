@@ -41,12 +41,36 @@ const PAGE = (message: string): string =>
   `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>drive-sharing-audit</title></head>
 <body style="font:16px system-ui;padding:40px"><p>${message}</p></body></html>`;
 
+/**
+ * How to ask the operating system to open a URL.
+ *
+ * Separated from the spawn so it can be tested: on Windows this goes through
+ * cmd.exe, where `&` ends a command, and an OAuth URL is nothing but `&`.
+ * Unquoted, the browser receives everything up to the first one and Google
+ * answers "Required parameter is missing: response_type". The quotes, and
+ * the verbatim flag that stops Node re-escaping them, are the whole fix.
+ */
+export function browserCommand(
+  platform: NodeJS.Platform,
+  url: string,
+): { readonly command: string; readonly args: readonly string[]; readonly verbatim: boolean } {
+  if (platform === "win32") {
+    return { command: "cmd", args: ["/c", "start", '""', `"${url}"`], verbatim: true };
+  }
+  return { command: platform === "darwin" ? "open" : "xdg-open", args: [url], verbatim: false };
+}
+
 function openBrowser(url: string): void {
-  const command =
-    process.platform === "win32" ? "cmd" : process.platform === "darwin" ? "open" : "xdg-open";
-  const args = process.platform === "win32" ? ["/c", "start", "", url] : [url];
+  // A quote in the URL would break the quoting above. Google never sends one,
+  // and a printed URL is a fine fallback, so refuse rather than guess.
+  if (url.includes('"')) return;
+  const { command, args, verbatim } = browserCommand(process.platform, url);
   try {
-    spawn(command, args, { stdio: "ignore", detached: true }).unref();
+    spawn(command, [...args], {
+      stdio: "ignore",
+      detached: true,
+      windowsVerbatimArguments: verbatim,
+    }).unref();
   } catch {
     // The URL is always printed as well, so a failure here is not fatal.
   }
@@ -90,12 +114,22 @@ export class UserTokens implements TokenSource {
   }
 
   /** The address of the signed-in account, which `me` mode scans. */
+  /**
+   * The address of the signed-in account.
+   *
+   * Asked of Drive, not of OpenID Connect. The obvious endpoint is
+   * openidconnect.googleapis.com/v1/userinfo, but that needs an identity
+   * scope, and adding one to get a single string would widen what this tool
+   * asks permission for. Drive's own about.get answers it inside the one
+   * read-only metadata scope we already hold. Found by running it: the
+   * userinfo call failed with invalid_request.
+   */
   async whoami(): Promise<string> {
     await this.authorise();
-    const response = await this.#client.request<{ email?: string }>({
-      url: "https://openidconnect.googleapis.com/v1/userinfo",
+    const response = await this.#client.request<{ user?: { emailAddress?: string } }>({
+      url: "https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)",
     });
-    const email = response.data.email;
+    const email = response.data.user?.emailAddress;
     if (!email) throw new Error("could not read the signed-in account's address");
     return email.toLowerCase();
   }

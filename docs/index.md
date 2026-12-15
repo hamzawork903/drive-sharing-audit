@@ -50,9 +50,9 @@ File-level findings inside a shared drive need access to that drive, though
 drive *membership* is always read in full. It reads permissions, not content,
 so it cannot tell you whether an exposed file is sensitive.
 
-**It has not yet been run against Google's live API.** Everything is tested
-against fakes. Treat v0.1.0 as unverified until someone has run it on a real
-account.
+**`me` mode has been run against a real Google account** (15 December 2026),
+which found and fixed three bugs. **`domain` mode has not** — the service
+account path, domain-wide delegation and shared drives are still unverified.
 
 ## Source
 

@@ -70,6 +70,15 @@ function isInternalDomain(domain: string, directory: DirectorySnapshot): boolean
   return directory.tenantDomains.has(domain.toLowerCase());
 }
 
+/** Is this grantee one of us: our domain, or the one account we scan for? */
+function isInsider(address: string | undefined, directory: DirectorySnapshot): boolean {
+  if (!address) return false;
+  const lower = address.toLowerCase();
+  if (directory.insiders?.has(lower)) return true;
+  const domain = emailDomain(lower);
+  return domain !== null && isInternalDomain(domain, directory);
+}
+
 function makeFinding(
   subjectId: string,
   category: FindingCategory,
@@ -178,7 +187,7 @@ function classifyPermission(
 
       const domain = emailDomain(address);
       if (!domain) return null;
-      if (isInternalDomain(domain, directory)) return null;
+      if (isInsider(address, directory)) return null;
 
       if (permission.role === "owner") {
         // An outside owner is unusual but not an access grant we can revoke;

@@ -53,6 +53,7 @@ const NOTE_LABEL: Record<string, string> = {
   "incomplete-search": "Partial searches reported by Drive",
   "permissions-degraded": "Files whose permissions could not be read",
   "drive-members-only": "Shared drives covered by membership only",
+  "me-mode-no-shared-drives": "Shared drives not covered (me mode)",
 };
 
 function number(value: number): string {

@@ -152,6 +152,11 @@ export function buildReport(
     incompleteSearches,
     partial:
       (info ? !info.finished : false) ||
+      // me mode never reaches shared drives. For a personal account there are
+      // none to miss, but for a Workspace user there may be many, and a scan
+      // that says it saw everything while a note says otherwise is worse than
+      // one that admits the gap.
+      notes.some((n) => n.kind === "me-mode-no-shared-drives") ||
       skipped > 0 ||
       failed > 0 ||
       filesDegraded > 0 ||

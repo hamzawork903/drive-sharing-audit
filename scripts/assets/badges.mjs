@@ -6,7 +6,7 @@ const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 const PILLS = [
   ["licence", "MIT", "#0aac23"],
   ["node", "24+", "#3a8ae0"],
-  ["tests", "152 passing", "#0aac23"],
+  ["tests", "156 passing", "#0aac23"],
   ["access", "read-only", "#3a8ae0"],
   ["telemetry", "none", "#6f6f6f"],
 ];
