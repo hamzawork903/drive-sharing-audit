@@ -116,15 +116,26 @@ export async function runDoctor(
   }
 
   let firstDriveId: string | undefined;
-  results.push(
-    await check("List shared drives", async () => {
-      const drives = await firstOf(api.listSharedDrives());
-      firstDriveId = drives[0]?.id;
-      return drives.length === 0
-        ? "none found (that is fine if there are none)"
-        : `${String(drives.length)} in the first page`;
-    }),
-  );
+  if (options.mode === "me") {
+    // drives.list is not covered by drive.metadata.readonly, the one scope me
+    // mode asks for. Reporting that as a failure would be telling the user to
+    // fix something that is working as intended.
+    results.push({
+      name: "List shared drives",
+      state: "skipped",
+      detail: "me mode does not reach shared drives: that needs a wider scope than this tool asks for",
+    });
+  } else {
+    results.push(
+      await check("List shared drives", async () => {
+        const drives = await firstOf(api.listSharedDrives());
+        firstDriveId = drives[0]?.id;
+        return drives.length === 0
+          ? "none found (that is fine if there are none)"
+          : `${String(drives.length)} in the first page`;
+      }),
+    );
+  }
 
   if (firstDriveId === undefined) {
     results.push({

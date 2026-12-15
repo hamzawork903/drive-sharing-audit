@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { classifyFile, classifySharedDrive, isCoverageDegraded } from "../src/core/classify.js";
-import type { Finding } from "../src/core/types.js";
+import type { Finding, DirectorySnapshot } from "../src/core/types.js";
 import {
   NOW,
   OUTSIDE,
@@ -285,5 +285,33 @@ describe("ordering and coverage", () => {
       ],
     });
     expect(classifyFile(f, directory, opts)).toEqual([]);
+  });
+});
+
+describe("a personal account is not an organisation", () => {
+  // Found by running a real scan from a gmail.com account: the tenant domain
+  // was set to gmail.com, so every other Gmail user counted as a colleague
+  // and sharing with a friend would never have been reported.
+  const personal: DirectorySnapshot = {
+    tenantDomains: new Set(),
+    suspended: new Set(),
+    deleted: new Set(),
+    insiders: new Set(["me@gmail.com"]),
+  };
+
+  it("does not report the signed-in account's own access", () => {
+    expect(
+      classifyFile(file({ permissions: [userPermission("me@gmail.com")] }), personal, opts),
+    ).toEqual([]);
+  });
+
+  it("reports another Gmail user as outside", () => {
+    const findings = classifyFile(
+      file({ permissions: [userPermission("someone.else@gmail.com")] }),
+      personal,
+      opts,
+    );
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.category).toBe("personal-account");
   });
 });

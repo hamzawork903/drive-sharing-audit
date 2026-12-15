@@ -95,6 +95,15 @@ export interface DirectorySnapshot {
   readonly suspended: ReadonlySet<string>;
   /** Lowercased addresses of deleted users still visible in the directory. */
   readonly deleted: ReadonlySet<string>;
+  /**
+   * Addresses that count as inside, whatever their domain.
+   *
+   * A personal Google account's domain is gmail.com, and treating that as
+   * "the organisation" would make every file shared with any other Gmail user
+   * look internal — a silent miss, which is the worst answer this tool can
+   * give. For a consumer account the inside is one person, named here.
+   */
+  readonly insiders?: ReadonlySet<string>;
 }
 
 export type Severity = "critical" | "high" | "medium" | "low";

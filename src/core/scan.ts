@@ -17,7 +17,7 @@ import { ExhaustedError } from "../google/throttle.js";
 import type { ScanStore, FileRow } from "../store/db.js";
 import { classifyFile, classifySharedDrive } from "./classify.js";
 import { mapConcurrent } from "./concurrency.js";
-import { emailDomain } from "./domains.js";
+import { emailDomain, isConsumerDomain } from "./domains.js";
 import type { DirectorySnapshot, DriveFileRecord, Finding } from "./types.js";
 
 export type ScanMode = "me" | "domain";
@@ -98,7 +98,23 @@ export class Scanner {
       resumeId === undefined ? await this.#begin(options, progress) : this.#resume(resumeId);
 
     const scanned = await this.#scanOwnedFiles(scanId, directory, options, progress);
-    const drives = await this.#scanSharedDrives(scanId, directory, options, progress);
+    // Shared drives are a domain-mode capability. Drive's drives.list is not
+    // covered by drive.metadata.readonly, which is the only scope me mode
+    // holds, and widening that scope to reach them would cost every me-mode
+    // user more access than the tool needs. Say so in the coverage instead of
+    // failing, or worse, reporting zero shared drives as though there were none.
+    const drives =
+      options.mode === "me"
+        ? { total: 0, fileLevel: 0 }
+        : await this.#scanSharedDrives(scanId, directory, options, progress);
+    if (options.mode === "me") {
+      this.#store.addNote(
+        scanId,
+        "me-mode-no-shared-drives",
+        "",
+        "Shared drives are not covered in me mode; run domain mode as an administrator to include them",
+      );
+    }
 
     this.#store.finishScan(scanId, this.#now());
     progress({ phase: "done" });
@@ -137,7 +153,9 @@ export class Scanner {
       const subject = options.subject;
       if (!subject) throw new Error("me mode needs the signed-in account's address");
       const domain = emailDomain(subject);
-      const domains = domain ? [domain] : [];
+      // gmail.com is not an organisation. Treating a consumer domain as the
+      // tenant would silently mark every other Gmail user as a colleague.
+      const domains = domain && !isConsumerDomain(domain) ? [domain] : [];
       const scanId = this.#store.startScan("me", domains, this.#now());
       this.#store.putUsers(scanId, [
         { email: subject.toLowerCase(), suspended: false, archived: false, deleted: false },
@@ -148,6 +166,8 @@ export class Scanner {
           tenantDomains: new Set(domains),
           suspended: new Set(),
           deleted: new Set(),
+          // Whatever the domain, the signed-in account is always inside.
+          insiders: new Set([subject.toLowerCase()]),
         },
       };
     }

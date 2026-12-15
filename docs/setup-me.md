@@ -3,9 +3,11 @@
 This takes about five minutes and needs no admin rights. It scans only files
 you own.
 
-> These steps have not yet been walked through end to end against Google.
-> If something here is wrong, please open an issue — getting setup right is
-> the difference between a tool people use and one they abandon.
+> Walked through end to end against Google on 15 December 2026, on a personal
+> account, in the Google Cloud console's current "Google Auth Platform" layout.
+> If your console looks different or a step does not match, please open an
+> issue — getting setup right is the difference between a tool people use and
+> one they abandon.
 
 ## 1. Make a Google Cloud project
 
@@ -16,7 +18,8 @@ you own.
 
 ## 2. Configure the consent screen
 
-**APIs & Services → OAuth consent screen.**
+**APIs & Services → OAuth consent screen**, shown in newer projects as
+**Google Auth Platform**, split across *Branding*, *Audience* and *Data access*.
 
 - User type: **Internal** if your account is part of a Google Workspace
   organisation, **External** otherwise.

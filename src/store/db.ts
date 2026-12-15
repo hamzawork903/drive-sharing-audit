@@ -56,7 +56,8 @@ export type NoteKind =
   | "user-failed"
   | "incomplete-search"
   | "permissions-degraded"
-  | "drive-members-only";
+  | "drive-members-only"
+  | "me-mode-no-shared-drives";
 
 const SCHEMA = `
 PRAGMA journal_mode = WAL;
