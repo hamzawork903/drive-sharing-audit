@@ -1,28 +1,43 @@
-<div align="center">
+<p align="center">
+  <img src="assets/hero.svg" width="880" alt="drive-sharing-audit — a scan sweeping across a grid of files, lighting up the twelve that are reachable from outside">
+</p>
 
-<img src="assets/hero.svg" alt="drive-sharing-audit — a scan sweeping across a grid of files, lighting up the twelve that are reachable from outside" width="880">
+<p align="center">
+  <b><a href="#the-problem">Why</a></b> ·
+  <b><a href="#see-it-work">See it work</a></b> ·
+  <b><a href="#quick-start">Quick start</a></b> ·
+  <b><a href="#how-it-works">How it works</a></b> ·
+  <b><a href="#what-it-finds">What it finds</a></b> ·
+  <b><a href="#what-it-does-not-do">Limits</a></b> ·
+  <b><a href="#related-work">Related work</a></b>
+</p>
 
-<br><br>
+<p align="center">
+  <img src="assets/badges.svg" alt="MIT licence · Node 24+ · 152 tests passing · read-only · no telemetry" height="22">
+</p>
 
-<img src="assets/badges.svg" alt="MIT licence · Node 24+ · 152 tests passing · read-only · no telemetry" height="22">
-
-<br><br>
-
-**Find every file in your Google Workspace Drive that is open to people who should not see it.**
-
-[What it does](#what-it-does) · [Install](#install) · [What it finds](#what-it-finds) · [What it does not do](#what-it-does-not-do) · [Related work](#related-work)
-
-</div>
+<p align="center">
+  <sub>
+    <a href="DESIGN.md">Design</a> ·
+    <a href="PRIOR-ART.md">Prior art</a> ·
+    <a href="docs/setup-me.md">Set up: your Drive</a> ·
+    <a href="docs/setup-domain.md">Set up: a domain</a> ·
+    <a href="SECURITY.md">Security</a> ·
+    <a href="CONTRIBUTING.md">Contributing</a>
+  </sub>
+</p>
 
 ---
 
+## The problem
+
 Over the years, staff share files and never unshare them: "anyone with the link" on a salary sheet, a contract shared to a freelancer's personal Gmail, an agency still listed on a shared drive two years after the project ended, access still held by people who left. Nobody goes back and checks.
 
-`drive-sharing-audit` reads your Drive, works out who can actually reach each file, and writes a report that says so.
+**`drive-sharing-audit` reads your Drive, works out who can actually reach each file, and writes a report that says so.**
 
-**It is read-only.** It asks Google only for metadata scopes and cannot change a single sharing setting, by construction.
+It is **read-only**. It asks Google only for metadata scopes and cannot change a single sharing setting, by construction — the tool refuses to start if it is handed a credential carrying a scope that could change anything.
 
-## What it does
+## See it work
 
 <img src="assets/scan.svg" alt="A terminal running a domain scan: twelve of 1251 files reachable from outside — four critical, nine high, one medium" width="880">
 
@@ -51,7 +66,7 @@ Severity never relies on colour: each band carries its own word and its own shap
 | `me` and `domain` auth | ✅ done |
 | **Run against a real Google account** | ⬜ **not done** |
 
-## Install
+## Quick start
 
 ```sh
 git clone https://github.com/hamzawork903/drive-sharing-audit
@@ -111,6 +126,16 @@ Both scan commands write `scan-<id>.html` and `scan-<id>.csv` into the output di
 Scopes requested: `drive.metadata.readonly` and `admin.directory.user.readonly`. No file content is ever read. The tool refuses to start if it is handed a credential carrying a scope that could change anything.
 
 </details>
+
+## How it works
+
+<img src="assets/flow.svg" alt="How a scan runs: sign in with read-only scopes, read the directory, read files and their sharing, classify with a pure function, write an HTML and CSV report" width="880">
+
+The classifier is a **pure function** — a file, its permissions and a directory snapshot in, a list of findings out. It makes no network calls, so the part that can be wrong about your files is also the part that is cheapest to test: 32 of the 152 tests are aimed straight at it.
+
+Everything that touches Google is budgeted in Google's own **quota units** rather than call counts, retries with full jitter, and checkpoints its page cursors to SQLite as it goes. A scan that dies at user 400 of 500 resumes mid-listing with `--resume` instead of starting again.
+
+Anything the scan could not read becomes a **coverage note**, never a silent gap. That is the difference between "nothing is exposed" and "I could not see 40 of your accounts", and only one of those is an answer.
 
 ## What it finds
 
