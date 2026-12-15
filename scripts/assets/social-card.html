@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8">
+<!--
+  Source for assets/social-preview.png, the image GitHub shows when a link to
+  this repository is posted anywhere. GitHub has no API for setting it, so it
+  is uploaded by hand under Settings > General > Social preview.
+
+  To regenerate at the size GitHub wants (1280x640), with any Chromium:
+    cp assets/scan.svg scripts/assets/scan-frozen.svg   # then strip <animate> tags
+    msedge --headless=new --window-size=1280,640 \
+      --screenshot=assets/social-preview.png scripts/assets/social-card.html
+-->
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:640px;background:#0b0b0b;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+  .wrap{height:640px;padding:44px 64px 0;box-sizing:border-box}
+  h1{font-size:54px;color:#efefef;margin:0 0 12px;letter-spacing:-.5px}
+  p{font-size:25px;color:#9c9c9c;margin:0 0 18px;line-height:1.3}
+  .row{display:flex;gap:30px;font:16px ui-monospace,SFMono-Regular,Menlo,monospace;color:#6f6f6f;margin-bottom:26px}
+  .row b{color:#0aac23;font-weight:500}
+  img{width:1152px;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+</style>
+<div class="wrap">
+  <h1>drive-sharing-audit</h1>
+  <p>Find every file in your Google Workspace Drive that is open to people who should not see it.</p>
+  <div class="row"><span><b>read-only</b> by construction</span><span>self-hosted</span><span>no telemetry</span><span>MIT</span></div>
+  <img src="../../assets/scan.svg">
+</div>
