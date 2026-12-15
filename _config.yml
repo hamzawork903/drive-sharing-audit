@@ -1,0 +1,31 @@
+# Configuration for the GitHub Pages site served from this repository's root.
+# It exists for one reason: so a search engine arriving at the site is told
+# what the page is, and can find every page from one place.
+title: drive-sharing-audit
+description: >-
+  Audit Google Drive sharing across a Google Workspace domain. Find files
+  shared with the public, with outside companies, with personal accounts, and
+  with staff who have left. Read-only, self-hosted, open source.
+url: https://hamzawork903.github.io
+baseurl: /drive-sharing-audit
+lang: en
+author: hamzawork903
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Repository furniture is not website content.
+exclude:
+  - src
+  - test
+  - scripts
+  - node_modules
+  - dist
+  - coverage
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - tsconfig.build.json
+  - vitest.config.ts
+  - eslint.config.js

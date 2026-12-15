@@ -56,7 +56,7 @@ Every report leads with its own **coverage** — what was scanned, what was skip
 
 Severity never relies on colour: each band carries its own word and its own shape, so the report survives colour blindness, printing, and a screenshot pasted into a chat.
 
-> **See it for yourself:** [`examples/sample-report.html`](examples/sample-report.html) is a full report, generated from invented data by `npm run sample`. No real account was involved.
+> **See it for yourself:** [**open the live sample report**](https://hamzawork903.github.io/drive-sharing-audit/docs/demo.html) — a complete report in your browser, nothing to install. It is generated from invented data by `npm run sample`; no real account was involved, and every name in it is made up. The same file is committed at [`examples/sample-report.html`](examples/sample-report.html).
 
 ## Status: code complete, not yet verified against Google
 

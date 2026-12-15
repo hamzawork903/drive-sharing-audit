@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hamzawork903.github.io/drive-sharing-audit/sitemap.xml
