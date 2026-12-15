@@ -60,8 +60,8 @@ for (let r = 0; r < ROWS; r += 1) {
 }
 
 const capAt = (SWEEP_END + 0.25) / CYCLE;
-const hero = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="exposure-report: a scan sweeping across a grid of files, lighting up the twelve that are reachable from outside">
-  <title>exposure-report</title>
+const hero = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="drive-sharing-audit: a scan sweeping across a grid of files, lighting up the twelve that are reachable from outside">
+  <title>drive-sharing-audit</title>
   <defs>
     <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#5ab0ff" stop-opacity="0"/>
@@ -72,7 +72,7 @@ const hero = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"
   <rect width="${W}" height="${H}" rx="14" fill="${C.card}"/>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="13.5" fill="none" stroke="${C.ring}"/>
 
-  <text x="${GX}" y="60" font-family="${SANS}" font-size="31" font-weight="600" fill="${C.ink}">exposure-report</text>
+  <text x="${GX}" y="60" font-family="${SANS}" font-size="31" font-weight="600" fill="${C.ink}">drive-sharing-audit</text>
   <text x="${GX}" y="86" font-family="${SANS}" font-size="14.5" fill="${C.ink2}">Who can actually reach your Google Drive files?</text>
   <text x="${GX}" y="108" font-family="${MONO}" font-size="11.5" fill="${C.ink3}" letter-spacing="0.4">read-only&#160;&#160;·&#160;&#160;self-hosted&#160;&#160;·&#160;&#160;no telemetry&#160;&#160;·&#160;&#160;MIT</text>
 

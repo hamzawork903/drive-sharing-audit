@@ -6,7 +6,16 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- CI is parked: the workflow runs only when triggered by hand. GitHub is not
+  starting runners for this account — every job fails in about a second with
+  zero steps, including one whose only step is `echo` — and a permanently red
+  tick on a public repository reads as "the tests fail".
+- Renamed from `exposure-report` to `drive-sharing-audit`. The old name said
+  nothing about Google Drive or about sharing, so nobody could tell what the
+  tool did from a search result. The environment variables move with it
+  (`DRIVE_AUDIT_*`), as does the default database name. Nothing else changes.
 
 ## [0.1.0] — 2026-12-10
 

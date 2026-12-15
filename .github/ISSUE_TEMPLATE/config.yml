@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security issue
-    url: https://github.com/hamzawork903/exposure-report/security/advisories/new
+    url: https://github.com/hamzawork903/drive-sharing-audit/security/advisories/new
     about: Please report security problems privately, not as a public issue.

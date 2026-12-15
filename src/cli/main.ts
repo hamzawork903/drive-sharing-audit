@@ -78,7 +78,7 @@ function httpFor(tokens: TokenSource, options: Options): GoogleHttp {
   return new GoogleHttp({
     tokens,
     bucket: new QuotaBucket({ unitsPerMinute: options.unitsPerMinute }),
-    userAgent: `exposure-report/${VERSION}`,
+    userAgent: `drive-sharing-audit/${VERSION}`,
   });
 }
 

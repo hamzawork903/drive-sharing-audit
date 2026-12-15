@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="exposure-report — a scan sweeping across a grid of files, lighting up the twelve that are reachable from outside" width="880">
+<img src="assets/hero.svg" alt="drive-sharing-audit — a scan sweeping across a grid of files, lighting up the twelve that are reachable from outside" width="880">
 
 <br><br>
 
-<img src="assets/badges.svg" alt="MIT licence · Node 24+ · 151 tests passing · read-only · no telemetry" height="22">
+<img src="assets/badges.svg" alt="MIT licence · Node 24+ · 152 tests passing · read-only · no telemetry" height="22">
 
 <br><br>
 
@@ -18,7 +18,7 @@
 
 Over the years, staff share files and never unshare them: "anyone with the link" on a salary sheet, a contract shared to a freelancer's personal Gmail, an agency still listed on a shared drive two years after the project ended, access still held by people who left. Nobody goes back and checks.
 
-`exposure-report` reads your Drive, works out who can actually reach each file, and writes a report that says so.
+`drive-sharing-audit` reads your Drive, works out who can actually reach each file, and writes a report that says so.
 
 **It is read-only.** It asks Google only for metadata scopes and cannot change a single sharing setting, by construction.
 
@@ -54,8 +54,8 @@ Severity never relies on colour: each band carries its own word and its own shap
 ## Install
 
 ```sh
-git clone https://github.com/hamzawork903/exposure-report
-cd exposure-report
+git clone https://github.com/hamzawork903/drive-sharing-audit
+cd drive-sharing-audit
 npm install
 npm run build
 ```
@@ -67,8 +67,8 @@ Requires Node 24 or newer. One runtime dependency, `google-auth-library` (Apache
 An ordinary Google sign-in, about five minutes, no admin rights. Full steps: [docs/setup-me.md](docs/setup-me.md).
 
 ```sh
-export EXPOSURE_OAUTH_CLIENT_ID=...
-export EXPOSURE_OAUTH_CLIENT_SECRET=...
+export DRIVE_AUDIT_OAUTH_CLIENT_ID=...
+export DRIVE_AUDIT_OAUTH_CLIENT_SECRET=...
 node dist/cli/main.js me
 ```
 
@@ -77,8 +77,8 @@ node dist/cli/main.js me
 As a super-admin, with a service account and a domain-wide delegation grant. Full steps: [docs/setup-domain.md](docs/setup-domain.md).
 
 ```sh
-export EXPOSURE_SERVICE_ACCOUNT_KEY=/path/to/service-account.json
-export EXPOSURE_ADMIN_SUBJECT=admin@yourdomain.com
+export DRIVE_AUDIT_SERVICE_ACCOUNT_KEY=/path/to/service-account.json
+export DRIVE_AUDIT_ADMIN_SUBJECT=admin@yourdomain.com
 node dist/cli/main.js domain
 ```
 
@@ -99,7 +99,7 @@ It makes one of each call the scanner makes and says which worked, pairing Googl
 | `--resume` | Continues the last unfinished scan from the page it stopped on |
 | `--scan <id>` | Re-renders the report for an earlier scan, with no new API calls |
 | `--out <dir>` | Where the report is written (default `./reports`) |
-| `--db <path>` | The SQLite file holding scans (default `./exposure.sqlite`) |
+| `--db <path>` | The SQLite file holding scans (default `./drive-audit.sqlite`) |
 | `--max-rows <n>` | Rows in the HTML table; the CSV always has all (default 500) |
 | `--concurrency <n>` | How many accounts are scanned at once (default 8) |
 | `--units-per-minute <n>` | The Drive quota budget to stay inside (default 600000) |
@@ -171,7 +171,7 @@ Checked 9 December 2026 by reading project READMEs and commit histories. No sour
 ## Building
 
 ```sh
-npm run check    # typecheck, lint, 151 tests
+npm run check    # typecheck, lint, 152 tests
 npm run sample   # regenerate examples/sample-report.html
 npm run assets   # regenerate the figures in this README
 ```

@@ -1,5 +1,5 @@
 {
-  "name": "exposure-report",
+  "name": "drive-sharing-audit",
   "version": "0.1.0",
   "private": true,
   "description": "Self-hosted sharing-exposure reports for Google Workspace Drive. Read-only.",
@@ -9,7 +9,7 @@
     "node": ">=24"
   },
   "bin": {
-    "exposure-report": "./dist/cli/main.js"
+    "drive-sharing-audit": "./dist/cli/main.js"
   },
   "files": [
     "dist",
